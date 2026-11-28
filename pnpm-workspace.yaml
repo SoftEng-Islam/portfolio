@@ -1,0 +1,9 @@
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@unplugin-pwa/core@0.0.10'
+  - '@unplugin-pwa/inspector@0.0.10'
+  - '@unplugin-pwa/vite@0.0.10'
+  - '@vite-pwa/nuxt-core@2.0.5'
+  - '@vite-pwa/nuxt-vite@2.0.5'
+  - '@vite-pwa/nuxt@2.0.5'
