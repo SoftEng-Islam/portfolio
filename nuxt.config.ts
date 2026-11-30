@@ -27,7 +27,8 @@ export default defineNuxtConfig({
 		'nuxt-calendly',
 		'nuxt-marquee',
 		'@vite-pwa/nuxt',
-		'@jasy/nuxt'
+		'@jasy/nuxt',
+		'@tresjs/nuxt'
 	],
 	compatibilityDate: '2025-07-15',
 	devtools: { enabled: true },
@@ -68,7 +69,7 @@ export default defineNuxtConfig({
 			shield: { driver: "fs", base: "./shield" }
 		}
 	},
-		// This configuration tells the module not to reach out to the internet
+	// This configuration tells the module not to reach out to the internet
 	fonts: {
 		defaults: {
 			weights: [400],
@@ -96,7 +97,7 @@ export default defineNuxtConfig({
 	ogImage: {
 		zeroRuntime: true, // Disables dynamic server-side image generation
 	},
-		components: {
+	components: {
 		dirs: [
 			// Scan top-level component files (e.g. PageTitle.vue)
 			{ path: "~/components", pattern: "*.vue", prefix: "" },
@@ -119,5 +120,8 @@ export default defineNuxtConfig({
 		 * @default "@/components/ui"
 		 */
 		componentDir: "@/components/ui",
+	},
+	tres: {
+		devtools: true,
 	},
 });
