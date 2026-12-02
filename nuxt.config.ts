@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
+import { fileURLToPath } from 'node:url';
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
@@ -36,8 +37,31 @@ export default defineNuxtConfig({
 	app: {
 		pageTransition: { name: "page", mode: "out-in" },
 		baseURL: process.env.NUXT_APP_BASE_URL || "/",
+		head: {
+			meta: [
+				// <meta name="viewport" content="width=device-width, initial-scale=1">
+				{ name: 'viewport', content: 'width=device-width, initial-scale=1' },
+			],
+			script: [
+				// <script src="https://myawesome-lib.js"></script>
+				{ src: 'https://awesome-lib.js' },
+			],
+			link: [
+				// <link rel="stylesheet" href="https://myawesome-lib.css">
+				{ rel: 'stylesheet', href: 'https://awesome-lib.css' },
+			],
+			// please note that this is an area that is likely to change
+			style: [
+				// <style>:root { color: red }</style>
+				{ textContent: ':root { color: red }' },
+			],
+			noscript: [
+				// <noscript>JavaScript is required</noscript>
+				{ textContent: 'JavaScript is required' },
+			],
+		},
 	},
-	css: ["~/assets/css/main.css"],
+	css: ["~/assets/css/main.css",],
 	site: {
 		url: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',
 		name: 'Islam Ahmed',
@@ -45,19 +69,21 @@ export default defineNuxtConfig({
 		defaultLocale: 'en',
 		trailingSlash: true,
 	},
+	alias: {
+		'images': fileURLToPath(new URL('./assets/images', import.meta.url)),
+		'style': fileURLToPath(new URL('./assets/style', import.meta.url)),
+	},
 	routeRules: {
 		"/": { prerender: true },
 		"/products/**": { swr: 3600, cache: { varies: ["accept"] } },
 		"/blog/**": { isr: false },
-		"/admin/**": { ssr: false, robots: false },
 		"/api/**": { cors: true },
 		"/old-page": { redirect: "/new-page" },
 	},
 	vite: {
-		plugins: [tailwindcss()],
-		optimizeDeps: {
-			include: ["@unhead/schema-org/vue"],
-		},
+		plugins: [
+			tailwindcss(),
+		],
 	},
 	eslint: {
 		config: {
@@ -85,7 +111,7 @@ export default defineNuxtConfig({
 			styles: ['normal', 'italic'],
 			subsets: ['latin', 'latin-ext', 'arabic'],
 		},
-		experimental: { processCSSVariables: true },
+		processCSSVariables: true,
 		families: [
 			{ name: 'Inter Variable', provider: 'npm' },
 			{ name: 'IBM Plex Sans Arabic', provider: 'npm' },
@@ -97,13 +123,6 @@ export default defineNuxtConfig({
 	},
 	components: {
 		dirs: [
-			// Scan top-level component files (e.g. PageTitle.vue)
-			{ path: "~/components", pattern: "*.vue", prefix: "" },
-			// Scan app-specific components (Navbar, Footer, etc.)
-			{ path: "~/components/app", prefix: "App" },
-			// shadcn-nuxt handles ~/components/ui via its own registration;
-			// excluding it here prevents the NUXT_B3011 duplicate warnings.
-
 			// Only auto-scan non-ui component directories.
 			// shadcn-nuxt handles app/components/ui via its own registration.
 			{
@@ -112,21 +131,21 @@ export default defineNuxtConfig({
 			},
 		],
 	},
-	colorMode: { classSuffix: '', preference: 'dark', fallback: 'dark' },
 	shadcn: {
 		/**
 		 * Prefix for all the imported component.
 		 * @default "Ui"
 		 */
-		prefix: "",
+		prefix: '',
 		/**
 		 * Directory that the component lives in.
 		 * Will respect the Nuxt aliases.
 		 * @link https://nuxt.com/docs/api/nuxt-config#alias
 		 * @default "@/components/ui"
 		 */
-		componentDir: "@/components/ui",
+		componentDir: '@/components/ui'
 	},
+	colorMode: { classSuffix: '', preference: 'dark', fallback: 'dark' },
 	tres: {
 		devtools: false,
 		glsl: true,
