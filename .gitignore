@@ -5,6 +5,7 @@
 .nitro
 .cache
 dist
+shield/
 
 # Node dependencies
 node_modules

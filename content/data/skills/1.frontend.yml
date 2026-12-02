@@ -1,0 +1,10 @@
+title:
+  en: Frontend
+  ar: الواجهات الأمامية
+order: 1
+items:
+  - { name: Vue 3, icon: "simple-icons:vuedotjs" }
+  - { name: Nuxt, icon: "simple-icons:nuxtdotjs" }
+  - { name: TypeScript, icon: "simple-icons:typescript" }
+  - { name: Tailwind CSS, icon: "simple-icons:tailwindcss" }
+  - { name: shadcn-vue, icon: "simple-icons:shadcnui" }

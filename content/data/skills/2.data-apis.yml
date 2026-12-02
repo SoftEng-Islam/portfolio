@@ -1,0 +1,10 @@
+title:
+  en: Data and APIs
+  ar: البيانات وواجهات البرمجة
+order: 2
+items:
+  - { name: SQLite, icon: "simple-icons:sqlite" }
+  - { name: Drizzle ORM, icon: "simple-icons:drizzle" }
+  - { name: MongoDB, icon: "simple-icons:mongodb" }
+  - { name: Firebase, icon: "simple-icons:firebase" }
+  - { name: Postman, icon: "simple-icons:postman" }

@@ -1,13 +1,12 @@
-<template>
-  <div>
-    
-  </div>
-</template>
-
-<script lang="ts" setup>
-
+<script setup lang="ts">
+const { t, locale, locales, setLocale } = useI18n()
+const localePath = useLocalePath()
 </script>
 
-<style>
+<template>
+	<NuxtLink :to="localePath('/projects')">{{ t('nav.projects') }}</NuxtLink>
 
-</style>
+	<button v-for="l in locales" :key="l.code" :disabled="l.code === locale" @click="setLocale(l.code)">
+		{{ l.name }}
+	</button>
+</template>

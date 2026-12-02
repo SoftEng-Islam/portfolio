@@ -26,7 +26,6 @@ export default defineNuxtConfig({
 		'nuxt-vitalizer',
 		'nuxt-calendly',
 		'nuxt-marquee',
-		'@vite-pwa/nuxt',
 		'@jasy/nuxt',
 		'@tresjs/nuxt',
 		'nuxt-api-party',
@@ -40,11 +39,10 @@ export default defineNuxtConfig({
 	},
 	css: ["~/assets/css/main.css"],
 	site: {
-		url: process.env.NUXT_PUBLIC_SITE_URL || "https://openquery.dev",
-		name: "Islam Ahmed - Portfolio",
-		description:
-			"Web development insights, tutorials, and thoughts from Islam Ahmed (@SoftEng)",
-		defaultLocale: "en",
+		url: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+		name: 'Islam Ahmed',
+		description: 'Freelance web developer and UI/UX designer. I build fast, clean websites with Vue and Nuxt.',
+		defaultLocale: 'en',
 		trailingSlash: true,
 	},
 	vite: {
@@ -59,12 +57,13 @@ export default defineNuxtConfig({
 		},
 	},
 	i18n: {
+		defaultLocale: 'en',
+		strategy: 'prefix_except_default',
 		locales: [
-			{ code: "en", language: "en-US", name: "English", dir: "ltr" },
-			{ code: "ar", language: "ar-EG", name: "العربية", dir: "rtl" },
+			{ code: 'en', language: 'en-US', name: 'English', dir: 'ltr', file: 'en.json' },
+			{ code: 'ar', language: 'ar-EG', name: 'العربية', dir: 'rtl', file: 'ar.json' },
 		],
-		defaultLocale: "en",
-		strategy: "prefix_except_default",
+		detectBrowserLanguage: { useCookie: true, cookieKey: 'i18n_redirected', redirectOn: 'root' },
 	},
 	nitro: {
 		storage: {
@@ -74,26 +73,15 @@ export default defineNuxtConfig({
 	// This configuration tells the module not to reach out to the internet
 	fonts: {
 		defaults: {
-			weights: [400],
-			styles: ["normal", "italic"],
-			subsets: [
-				"cyrillic-ext",
-				"cyrillic",
-				"greek-ext",
-				"greek",
-				"vietnamese",
-				"latin-ext",
-				"latin",
-			],
+			weights: [400, 500, 600, 700],
+			styles: ['normal', 'italic'],
+			subsets: ['latin', 'latin-ext', 'arabic'],
 		},
-		experimental: {
-			processCSSVariables: true,
-		},
+		experimental: { processCSSVariables: true },
 		families: [
-			// Automatically resolved if @fontsource/roboto is in your package.json
-			{ name: "Roboto", provider: "npm" },
-			// Variable fonts are also supported
-			{ name: "Inter Variable", provider: "npm" },
+			{ name: 'Inter Variable', provider: 'npm' },
+			{ name: 'IBM Plex Sans Arabic', provider: 'npm' },
+			{ name: 'JetBrains Mono Variable', provider: 'npm' },
 		],
 	},
 	ogImage: {
@@ -109,6 +97,7 @@ export default defineNuxtConfig({
 			// excluding it here prevents the NUXT_B3011 duplicate warnings.
 		],
 	},
+	colorMode: { classSuffix: '', preference: 'dark', fallback: 'dark' },
 	shadcn: {
 		/**
 		 * Prefix for all the imported component.
@@ -124,14 +113,11 @@ export default defineNuxtConfig({
 		componentDir: "@/components/ui",
 	},
 	tres: {
-		devtools: true,
+		devtools: false,
 		glsl: true,
 		renderer: 'webgl'
 	},
-	pwa: {
-		workbox: {
-			globStrict: false,
-			globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2}'],
-		},
+	icon: {
+		clientBundle: { scan: true },
 	},
 });

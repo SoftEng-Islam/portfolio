@@ -1,0 +1,19 @@
+{
+	"nav": {
+		"home": "Home",
+		"about": "About",
+		"skills": "Skills",
+		"projects": "Projects",
+		"blog": "Blog",
+		"contact": "Contact"
+	},
+	"hero": {
+		"greeting": "Hello, I'm",
+		"role": "Web developer & UI/UX designer",
+		"cta": "Get in touch"
+	},
+	"nuxtSiteConfig": {
+		"name": "Islam Ahmed",
+		"description": "Freelance web developer and UI/UX designer. I build fast, clean websites with Vue and Nuxt."
+	}
+}

@@ -1,0 +1,8 @@
+# One file per entry. Copy this file for each year, e.g. 2019.yml.
+year: "2026"
+title:
+  en: Built this portfolio and OpenQuery
+  ar: بنيت هذا الموقع الشخصي ومنصة OpenQuery
+text:
+  en: Designed it in Figma and built it with Nuxt, Tailwind CSS, and shadcn-vue.
+  ar: صممته في Figma وبنيته باستخدام Nuxt وTailwind CSS وshadcn-vue.

@@ -1,0 +1,8 @@
+title:
+  en: Design
+  ar: التصميم
+order: 3
+items:
+  - { name: Figma, icon: "simple-icons:figma" }
+  - { name: UI/UX design, icon: "material-symbols:design-services-outline" }
+  - { name: Responsive layouts, icon: "material-symbols:devices-outline" }

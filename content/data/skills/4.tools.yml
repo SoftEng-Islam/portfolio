@@ -1,0 +1,10 @@
+title:
+  en: Tools
+  ar: الأدوات
+order: 4
+items:
+  - { name: Git, icon: "simple-icons:git" }
+  - { name: GitHub, icon: "simple-icons:github" }
+  - { name: Zed, icon: "simple-icons:zedindustries" }
+  - { name: NixOS, icon: "simple-icons:nixos" }
+  - { name: Shell scripting, icon: "material-symbols:terminal" }
