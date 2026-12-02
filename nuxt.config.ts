@@ -28,7 +28,9 @@ export default defineNuxtConfig({
 		'nuxt-marquee',
 		'@vite-pwa/nuxt',
 		'@jasy/nuxt',
-		'@tresjs/nuxt'
+		'@tresjs/nuxt',
+		'nuxt-api-party',
+		'nuxt-easy-lightbox'
 	],
 	compatibilityDate: '2025-07-15',
 	devtools: { enabled: true },
