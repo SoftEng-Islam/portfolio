@@ -18,22 +18,14 @@ const { data: projects } = await useAsyncData(
 		<h1 class="text-5xl font-bold">{{ t('nav.projects') }}</h1>
 
 		<ul class="mt-12 grid gap-6 md:grid-cols-2">
-			<li
-				v-for="project in projects"
-				:key="project.path"
-				class="rounded-2xl border bg-card p-8"
-			>
+			<li v-for="project in projects" :key="project.path" class="rounded-2xl border bg-card p-8">
 				<!-- project.path already includes /ar for Arabic, so no localePath() here -->
 				<NuxtLink :to="project.path" class="text-2xl font-semibold">
 					{{ project.title }}
 				</NuxtLink>
 				<p class="mt-3 text-muted-foreground">{{ project.description }}</p>
 				<ul class="mt-5 flex flex-wrap gap-2">
-					<li
-						v-for="tag in project.tags"
-						:key="tag"
-						class="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary"
-					>
+					<li v-for="tag in project.tags" :key="tag" class="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary">
 						{{ tag }}
 					</li>
 				</ul>

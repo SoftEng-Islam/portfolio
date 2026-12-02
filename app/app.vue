@@ -1,10 +1,15 @@
 <script setup lang="ts">
-const { locale, localeProperties } = useI18n()
+const { locale, localeProperties } = useI18n();
 useHead({
-	htmlAttrs: { lang: locale, dir: () => localeProperties.value.dir ?? 'ltr' },
-})
+	htmlAttrs: { lang: locale, dir: () => localeProperties.value.dir ?? "ltr" },
+});
 </script>
 
 <template>
-	<TelemetryWave />
+	<div>
+		<NuxtRouteAnnouncer />
+		<NuxtLayout>
+			<NuxtPage />
+		</NuxtLayout>
+	</div>
 </template>

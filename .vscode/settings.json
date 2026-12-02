@@ -1,18 +1,108 @@
 {
 	"workbench.colorCustomizations": {
-		"activityBar.background": "#A02C18",
-		"titleBar.activeBackground": "#DE3F24",
-		"titleBar.activeForeground": "#FEF9F9",
-		"titleBar.inactiveBackground": "#A02C18",
-		"titleBar.inactiveForeground": "#FEF9F9",
-		"statusBar.background": "#A02C18",
-		"statusBar.foreground": "#FEF9F9",
-		"statusBar.debuggingBackground": "#A02C18",
-		"statusBar.debuggingForeground": "#FEF9F9",
-		"statusBar.noFolderBackground": "#A02C18",
-		"statusBar.noFolderForeground": "#FEF9F9"
+		"activityBar.background": "#1E1E5C",
+		"titleBar.activeBackground": "#2A2A81",
+		"titleBar.activeForeground": "#FCFCFE",
+		"titleBar.inactiveBackground": "#1E1E5C",
+		"titleBar.inactiveForeground": "#FCFCFE",
+		"statusBar.background": "#1E1E5C",
+		"statusBar.foreground": "#FCFCFE",
+		"statusBar.debuggingBackground": "#1E1E5C",
+		"statusBar.debuggingForeground": "#FCFCFE",
+		"statusBar.noFolderBackground": "#1E1E5C",
+		"statusBar.noFolderForeground": "#FCFCFE"
+	},
+	"editor.formatOnSave": true,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"[vue]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
 	"[typescript]": {
 		"editor.defaultFormatter": "vscode.typescript-language-features"
 	},
+	"[javascript]": {
+		"editor.defaultFormatter": "vscode.typescript-language-features"
+	},
+	"eslint.useFlatConfig": true,
+	"nixEnvSelector.suggestion": false,
+	"cSpell.words": [
+		"nuxtjs",
+		"reka",
+		"shadcn",
+		"unhead",
+		"vueuse",
+		"العربية"
+	],
+	"prettier.enable": true,
+	"editor.codeActionsOnSave": {
+		"source.fixAll.eslint": "explicit"
+	},
+	"eslint.rules.customizations": [
+		{
+			"rule": "style/*",
+			"severity": "off",
+			"fixable": true
+		},
+		{
+			"rule": "@stylistic/*",
+			"severity": "off",
+			"fixable": true
+		},
+		{
+			"rule": "format/*",
+			"severity": "off",
+			"fixable": true
+		},
+		{
+			"rule": "*-indent",
+			"severity": "off",
+			"fixable": true
+		},
+		{
+			"rule": "*-spacing",
+			"severity": "off",
+			"fixable": true
+		},
+		{
+			"rule": "*-spaces",
+			"severity": "off",
+			"fixable": true
+		},
+		{
+			"rule": "*-order",
+			"severity": "off",
+			"fixable": true
+		},
+		{
+			"rule": "*-dangle",
+			"severity": "off",
+			"fixable": true
+		},
+		{
+			"rule": "*-newline",
+			"severity": "off",
+			"fixable": true
+		},
+		{
+			"rule": "*-quotes",
+			"severity": "off",
+			"fixable": true
+		},
+		{
+			"rule": "*-semi",
+			"severity": "off",
+			"fixable": true
+		},
+	],
+	"yaml.disableSchemaDetection": [
+		"**/.github/workflows/*.yml",
+		"**/.github/workflows/*.yaml",
+		"**/.gitea/workflows/*.yml",
+		"**/.gitea/workflows/*.yaml",
+		"**/.forgejo/workflows/*.yml",
+		"**/.forgejo/workflows/*.yaml"
+	],
+	"editor.formatOnSaveMode": "file",
+	"editor.formatOnType": true,
+	"js/ts.format.enabled": true,
 }

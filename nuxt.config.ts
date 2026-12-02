@@ -1,35 +1,35 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
 import tailwindcss from "@tailwindcss/vite";
 
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
 	modules: [
-		'@nuxt/icon/module',
+		'@formkit/auto-animate/nuxt',
+		'@jasy/nuxt',
+		'@nuxt/a11y',
+		'@nuxt/content',
 		'@nuxt/eslint',
 		'@nuxt/fonts',
-		'@nuxt/image',
-		'@nuxt/content',
 		'@nuxt/hints',
+		'@nuxt/icon/module',
+		'@nuxt/image',
 		'@nuxtjs/color-mode',
-		'@nuxtjs/seo',
 		'@nuxtjs/i18n',
-		'@vueuse/nuxt/module',
-		'shadcn-nuxt',
-		'nuxt-resend',
-		'@nuxt/a11y',
+		'@nuxtjs/seo',
 		'@nuxtjs/turnstile',
-		'@formkit/auto-animate/nuxt',
-		'nuxt-umami',
-		'nuxt-security',
-		'nuxt-api-shield',
-		'nuxt-qrcode',
-		'nuxt-vitalizer',
-		'nuxt-calendly',
-		'nuxt-marquee',
-		'@jasy/nuxt',
 		'@tresjs/nuxt',
+		'@vueuse/nuxt/module',
 		'nuxt-api-party',
-		'nuxt-easy-lightbox'
+		'nuxt-api-shield',
+		'nuxt-calendly',
+		'nuxt-easy-lightbox',
+		'nuxt-marquee',
+		'nuxt-qrcode',
+		'nuxt-resend',
+		'nuxt-security',
+		'nuxt-umami',
+		'nuxt-vitalizer',
+		'shadcn-nuxt',
 	],
 	compatibilityDate: '2025-07-15',
 	devtools: { enabled: true },
@@ -44,6 +44,14 @@ export default defineNuxtConfig({
 		description: 'Freelance web developer and UI/UX designer. I build fast, clean websites with Vue and Nuxt.',
 		defaultLocale: 'en',
 		trailingSlash: true,
+	},
+	routeRules: {
+		"/": { prerender: true },
+		"/products/**": { swr: 3600, cache: { varies: ["accept"] } },
+		"/blog/**": { isr: false },
+		"/admin/**": { ssr: false, robots: false },
+		"/api/**": { cors: true },
+		"/old-page": { redirect: "/new-page" },
 	},
 	vite: {
 		plugins: [tailwindcss()],
@@ -95,6 +103,13 @@ export default defineNuxtConfig({
 			{ path: "~/components/app", prefix: "App" },
 			// shadcn-nuxt handles ~/components/ui via its own registration;
 			// excluding it here prevents the NUXT_B3011 duplicate warnings.
+
+			// Only auto-scan non-ui component directories.
+			// shadcn-nuxt handles app/components/ui via its own registration.
+			{
+				path: "~/components/layout",
+				prefix: "",
+			},
 		],
 	},
 	colorMode: { classSuffix: '', preference: 'dark', fallback: 'dark' },
@@ -119,5 +134,16 @@ export default defineNuxtConfig({
 	},
 	icon: {
 		clientBundle: { scan: true },
+		serverBundle: false,
+	},
+	content: {
+		build: {
+			markdown: {
+				highlight: {
+					theme: { default: 'github-light', dark: 'github-dark' },
+					langs: ['ts', 'vue', 'bash', 'nix', 'yaml', 'json', 'css', 'html', 'md'],
+				},
+			},
+		},
 	},
 });
