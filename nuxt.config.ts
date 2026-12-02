@@ -123,5 +123,13 @@ export default defineNuxtConfig({
 	},
 	tres: {
 		devtools: true,
+		glsl: true,
+		renderer: 'webgl'
+	},
+	pwa: {
+		workbox: {
+			globStrict: false,
+			globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2}'],
+		},
 	},
 });

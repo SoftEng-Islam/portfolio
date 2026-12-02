@@ -1,5 +1,6 @@
 allowBuilds:
   esbuild: true
+  vue-demi: true
 minimumReleaseAgeExclude:
   - '@unplugin-pwa/core@0.0.10'
   - '@unplugin-pwa/inspector@0.0.10'

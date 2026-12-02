@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "figma": {
+      "transport": "http",
+      "url": "https://mcp.figma.com/mcp",
+      "disabled": false,
+      "autoApprove": [
+        "get_metadata",
+        "get_screenshot"
+      ]
+    }
+  }
+}
