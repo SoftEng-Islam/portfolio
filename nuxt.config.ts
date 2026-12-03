@@ -1,22 +1,21 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-
-import { fileURLToPath } from 'node:url';
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
 	modules: [
+		// Order matters here: i18n and SEO (which includes the sitemap) must come before content.
+		'@nuxtjs/i18n',
+		'@nuxtjs/seo',
+		'@nuxt/content',
 		'@formkit/auto-animate/nuxt',
 		'@jasy/nuxt',
 		'@nuxt/a11y',
-		'@nuxt/content',
 		'@nuxt/eslint',
 		'@nuxt/fonts',
 		'@nuxt/hints',
 		'@nuxt/icon/module',
 		'@nuxt/image',
 		'@nuxtjs/color-mode',
-		'@nuxtjs/i18n',
-		'@nuxtjs/seo',
 		'@nuxtjs/turnstile',
 		'@vueuse/nuxt/module',
 		'nuxt-api-party',
@@ -36,31 +35,8 @@ export default defineNuxtConfig({
 	app: {
 		pageTransition: { name: "page", mode: "out-in" },
 		baseURL: process.env.NUXT_APP_BASE_URL || "/",
-		head: {
-			meta: [
-				// <meta name="viewport" content="width=device-width, initial-scale=1">
-				{ name: 'viewport', content: 'width=device-width, initial-scale=1' },
-			],
-			script: [
-				// <script src="https://myawesome-lib.js"></script>
-				{ src: 'https://awesome-lib.js' },
-			],
-			link: [
-				// <link rel="stylesheet" href="https://myawesome-lib.css">
-				{ rel: 'stylesheet', href: 'https://awesome-lib.css' },
-			],
-			// please note that this is an area that is likely to change
-			style: [
-				// <style>:root { color: red }</style>
-				{ textContent: ':root { color: red }' },
-			],
-			noscript: [
-				// <noscript>JavaScript is required</noscript>
-				{ textContent: 'JavaScript is required' },
-			],
-		},
 	},
-	css: ["~/assets/css/main.css",],
+	css: ["~/assets/css/main.css"],
 	site: {
 		url: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',
 		name: 'Islam Ahmed',
@@ -68,17 +44,9 @@ export default defineNuxtConfig({
 		defaultLocale: 'en',
 		trailingSlash: true,
 	},
-	alias: {
-		'images': fileURLToPath(new URL('./assets/images', import.meta.url)),
-		'style': fileURLToPath(new URL('./assets/style', import.meta.url)),
-	},
 	routeRules: {
 		"/": { prerender: true },
-		"/products/**": {
-			swr: 3600,
-			cache: { varies: ["accept"] },
-		},
-		"/api/**": { cors: true },
+		"/ar": { prerender: true },
 	},
 	vite: {
 		plugins: [
@@ -96,23 +64,23 @@ export default defineNuxtConfig({
 		locales: [
 			{ code: 'en', language: 'en-US', name: 'English', dir: 'ltr', file: 'en.json' },
 			{ code: 'ar', language: 'ar-EG', name: 'العربية', dir: 'rtl', file: 'ar.json' },
-			{ code: 'fr', language: 'fr-FR', name: 'Français', dir: 'ltr', file: 'fr.json' },
 		],
 		detectBrowserLanguage: { useCookie: true, cookieKey: 'i18n_redirected', redirectOn: 'root' },
 	},
 	nitro: {
 		storage: {
+			// Local rate-limit data. Add `shield/` to .gitignore.
+			// Switch to a KV driver when you choose a host.
 			shield: { driver: "fs", base: "./shield" }
 		}
 	},
-	// This configuration tells the module not to reach out to the internet
 	fonts: {
+		// Default weight range is already 400 to 700, so no `weights` override is needed.
 		defaults: {
-			weights: [400, 500, 600, 700],
-			styles: ['normal', 'italic'],
+			styles: ['normal'],
 			subsets: ['latin', 'latin-ext', 'arabic'],
 		},
-		processCSSVariables: true,
+		// Needs: pnpm add @fontsource-variable/inter @fontsource/ibm-plex-sans-arabic @fontsource-variable/jetbrains-mono
 		families: [
 			{ name: 'Inter Variable', provider: 'npm' },
 			{ name: 'IBM Plex Sans Arabic', provider: 'npm' },
@@ -142,23 +110,15 @@ export default defineNuxtConfig({
 		],
 	},
 	shadcn: {
-		/**
-		 * Prefix for all the imported component.
-		 * @default "Ui"
-		 */
 		prefix: '',
-		/**
-		 * Directory that the component lives in.
-		 * Will respect the Nuxt aliases.
-		 * @link https://nuxt.com/docs/api/nuxt-config#alias
-		 * @default "@/components/ui"
-		 */
 		componentDir: '@/components/ui'
 	},
 	colorMode: { classSuffix: '', preference: 'dark', fallback: 'dark' },
 	icon: {
+		// Finds icons written as literal names in your components.
+		// Icons that come from content/data/*.yml are dynamic, so they load
+		// from the server bundle (the default), not from this scan.
 		clientBundle: { scan: true },
-		serverBundle: false,
 	},
 	content: {
 		build: {
