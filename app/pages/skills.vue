@@ -3,20 +3,15 @@ import type { TiltTone } from "~/lib/tilt-tone";
 
 const { t, locale } = useI18n();
 
-const tones: TiltTone[] = [
-	"mint",
-	"violet",
-	"solar",
-	"ocean",
-	"prism",
-	"void",
-];
+const tones: TiltTone[] = ["mint", "violet", "solar", "ocean", "prism", "void"];
 
 const localized = (value: unknown): string => {
 	if (typeof value === "string") return value;
 	if (value && typeof value === "object") {
 		const record = value as Record<string, string>;
-		return record[locale.value] ?? record.en ?? Object.values(record)[0] ?? "";
+		return (
+			record[locale.value] ?? record.en ?? Object.values(record)[0] ?? ""
+		);
 	}
 	return "";
 };
@@ -41,18 +36,24 @@ interface SkillGroupRaw {
 	items?: SkillItem[];
 }
 
-const { data: groups } = await useAsyncData("skills-groups", async () => {
-	const items = (await queryCollection("skills").all()) as unknown as SkillGroupRaw[];
-	return items
-		.map((group) => ({
-			key: group.stem ?? String(orderOf(group)),
-			order: orderOf(group),
-			title: localized(group.title),
-			items: group.items ?? [],
-		}))
-		.filter((group) => group.title)
-		.sort((a, b) => a.order - b.order);
-}, { watch: [locale] });
+const { data: groups } = await useAsyncData(
+	"skills-groups",
+	async () => {
+		const items = (await queryCollection(
+			"skills",
+		).all()) as unknown as SkillGroupRaw[];
+		return items
+			.map((group) => ({
+				key: group.stem ?? String(orderOf(group)),
+				order: orderOf(group),
+				title: localized(group.title),
+				items: group.items ?? [],
+			}))
+			.filter((group) => group.title)
+			.sort((a, b) => a.order - b.order);
+	},
+	{ watch: [locale] },
+);
 
 const learningItems = computed(() =>
 	(groups.value ?? []).flatMap((group) =>

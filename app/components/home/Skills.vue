@@ -5,22 +5,28 @@ const { t, locale } = useI18n();
 
 const tones: TiltTone[] = ["mint", "violet"];
 
-const { data: groups } = await useAsyncData("home-skills", async () => {
-	const items = await queryCollection("skills").all();
-	return items
-		.map((group) => ({
-			key: (group as { stem?: string }).stem ?? group.path,
-			title:
-				typeof group.title === "string"
-					? group.title
-					: ((group.title as Record<string, string>)?.[locale.value] ??
-						(group.title as Record<string, string>)?.en ??
-						""),
-			items: group.items ?? [],
-		}))
-		.filter((group) => group.title)
-		.sort((a, b) => a.key.localeCompare(b.key));
-}, { watch: [locale] });
+const { data: groups } = await useAsyncData(
+	"home-skills",
+	async () => {
+		const items = await queryCollection("skills").all();
+		return items
+			.map((group) => ({
+				key: (group as { stem?: string }).stem ?? group.path,
+				title:
+					typeof group.title === "string"
+						? group.title
+						: ((group.title as Record<string, string>)?.[
+								locale.value
+							] ??
+							(group.title as Record<string, string>)?.en ??
+							""),
+				items: group.items ?? [],
+			}))
+			.filter((group) => group.title)
+			.sort((a, b) => (a.key ?? "").localeCompare(b.key ?? ""));
+	},
+	{ watch: [locale] },
+);
 </script>
 
 <template>

@@ -29,6 +29,9 @@
   languages.javascript.nodejs.enable = true;
   languages.javascript.pnpm.enable = true;
 
+  dotenv.enable = true;
+  dotenv.disableHint = true;
+
   # https://devenv.sh/basics/
   enterShell = ''
     git --version # Use packages

@@ -18,7 +18,8 @@ const { data: projects } = await useAsyncData(
 			.sort(
 				(a, b) =>
 					(a.order ?? 999) - (b.order ?? 999) ||
-					new Date(a.date ?? 0).getTime() - new Date(b.date ?? 0).getTime(),
+					new Date(a.date ?? 0).getTime() -
+						new Date(b.date ?? 0).getTime(),
 			)
 			.map((post) => ({
 				...post,
@@ -33,7 +34,9 @@ useSeoMeta({ title: () => t("nav.projects") });
 
 <template>
 	<main class="mx-auto max-w-5xl px-6 py-24">
-		<h1 class="df-gradient-text text-5xl font-extrabold">{{ t("nav.projects") }}</h1>
+		<h1 class="df-gradient-text text-5xl font-extrabold">
+			{{ t("nav.projects") }}
+		</h1>
 
 		<ul class="mt-12 grid gap-6 md:grid-cols-2">
 			<li
@@ -42,24 +45,24 @@ useSeoMeta({ title: () => t("nav.projects") });
 				class="h-full"
 			>
 				<RevealOnScroll class="h-full">
-				<TiltCard :tone="tones[i % tones.length]">
-					<NuxtLink
-						:to="localePath(`/projects/${project.slug}`)"
-						class="df-title text-2xl"
-					>
-						{{ project.title }}
-					</NuxtLink>
-					<p class="df-text">{{ project.description }}</p>
-					<ul class="df-tags">
-						<li
-							v-for="tag in project.tags"
-							:key="tag"
-							class="df-tag"
+					<TiltCard :tone="tones[i % tones.length]">
+						<NuxtLink
+							:to="localePath(`/projects/${project.slug}`)"
+							class="df-title text-2xl"
 						>
-							{{ tag }}
-						</li>
-					</ul>
-				</TiltCard>
+							{{ project.title }}
+						</NuxtLink>
+						<p class="df-text">{{ project.description }}</p>
+						<ul class="df-tags">
+							<li
+								v-for="tag in project.tags"
+								:key="tag"
+								class="df-tag"
+							>
+								{{ tag }}
+							</li>
+						</ul>
+					</TiltCard>
 				</RevealOnScroll>
 			</li>
 		</ul>

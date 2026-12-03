@@ -1,46 +1,34 @@
 <script setup lang="ts">
-const { t, tm } = useI18n()
+import type { TiltTone } from "~/lib/tilt-tone";
 
-const items = computed(() => tm("home.faq.items") as { q: string, a: string }[])
+const { t, tm, rt } = useI18n();
+
+const tones: TiltTone[] = ["mint", "violet", "ocean", "solar", "prism"];
+
+const items = computed(() => tm("home.faq.items") as { q: string; a: string }[]);
 </script>
 
 <template>
 	<section class="border-t border-border/60 px-6 py-16">
-		<div class="mx-auto max-w-3xl">
-			<RevealOnScroll>
-				<div class="flex flex-col gap-2 mb-8">
-					<span class="df-gradient-text text-sm font-semibold tracking-wide uppercase">
-						{{ t("home.faq.title") }}
-					</span>
-					<p class="text-sm text-muted-foreground">
-						{{ t("home.faq.subtitle") }}
-					</p>
-				</div>
-
-				<TiltCard tone="ocean">
-					<Accordion
-						type="single"
-						collapsible
-						class="w-full"
-					>
-						<AccordionItem
-							v-for="(item, i) in items"
-							:key="i"
-							:value="`item-${i}`"
-							class="py-1"
-						>
-							<AccordionTrigger class="text-start text-(--df-title) hover:no-underline">
-								<span class="text-base font-semibold leading-snug">
-									{{ item.q }}
-								</span>
-							</AccordionTrigger>
-							<AccordionContent class="text-(--df-body) leading-relaxed">
-								{{ item.a }}
-							</AccordionContent>
-						</AccordionItem>
-					</Accordion>
-				</TiltCard>
-			</RevealOnScroll>
+		<div class="mx-auto max-w-5xl">
+			<h2 class="text-2xl font-bold tracking-tight">
+				{{ t("home.faq.title") }}
+			</h2>
+			<p class="mt-2 text-muted-foreground">
+				{{ t("home.faq.subtitle") }}
+			</p>
+			<div class="mt-8 grid gap-6 sm:grid-cols-2">
+				<RevealOnScroll
+					v-for="(item, i) in items"
+					:key="i"
+					class="h-full"
+				>
+					<TiltCard :tone="tones[i % tones.length]">
+						<h3 class="df-title">{{ rt(item.q) }}</h3>
+						<p class="df-text">{{ rt(item.a) }}</p>
+					</TiltCard>
+				</RevealOnScroll>
+			</div>
 		</div>
 	</section>
 </template>

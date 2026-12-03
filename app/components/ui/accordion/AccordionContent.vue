@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import type { AccordionContentProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { cn } from "cn"
-import { AccordionContent, useForwardProps } from "reka-ui"
+import type { AccordionContentProps } from "reka-ui";
+import type { HTMLAttributes } from "vue";
+import { cn } from "cn";
+import { AccordionContent, useForwardProps } from "reka-ui";
 
-const props = defineProps<AccordionContentProps & { class?: HTMLAttributes["class"] }>()
+const props = defineProps<
+	AccordionContentProps & { class?: HTMLAttributes["class"] }
+>();
 
 const delegatedProps = computed(() => {
-	const { class: _, ...delegated } = props
-	return delegated
-})
+	const { class: _, ...delegated } = props;
+	return delegated;
+});
 
-const forwardedProps = useForwardProps(delegatedProps)
+const forwardedProps = useForwardProps(delegatedProps);
 </script>
 
 <template>
