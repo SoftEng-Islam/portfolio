@@ -1,0 +1,8 @@
+title:
+  en: UI/UX Design
+  ar: تصميم واجهات وتجربة المستخدم
+description:
+  en: Clean, intentional interfaces designed in Figma and implemented pixel-perfect in code.
+  ar: واجهات نظيفة ومدروسة تُصمم في Figma وتُنفذ بدقة بكسل في الكود.
+order: 2
+tags: [Figma, Design systems, Prototyping, Accessibility]

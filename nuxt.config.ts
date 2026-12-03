@@ -18,7 +18,6 @@ export default defineNuxtConfig({
 		'@nuxtjs/i18n',
 		'@nuxtjs/seo',
 		'@nuxtjs/turnstile',
-		'@tresjs/nuxt',
 		'@vueuse/nuxt/module',
 		'nuxt-api-party',
 		'nuxt-api-shield',
@@ -75,10 +74,11 @@ export default defineNuxtConfig({
 	},
 	routeRules: {
 		"/": { prerender: true },
-		"/products/**": { swr: 3600, cache: { varies: ["accept"] } },
-		"/blog/**": { isr: false },
+		"/products/**": {
+			swr: 3600,
+			cache: { varies: ["accept"] },
+		},
 		"/api/**": { cors: true },
-		"/old-page": { redirect: "/new-page" },
 	},
 	vite: {
 		plugins: [
@@ -96,6 +96,7 @@ export default defineNuxtConfig({
 		locales: [
 			{ code: 'en', language: 'en-US', name: 'English', dir: 'ltr', file: 'en.json' },
 			{ code: 'ar', language: 'ar-EG', name: 'العربية', dir: 'rtl', file: 'ar.json' },
+			{ code: 'fr', language: 'fr-FR', name: 'Français', dir: 'ltr', file: 'fr.json' },
 		],
 		detectBrowserLanguage: { useCookie: true, cookieKey: 'i18n_redirected', redirectOn: 'root' },
 	},
@@ -123,10 +124,19 @@ export default defineNuxtConfig({
 	},
 	components: {
 		dirs: [
-			// Only auto-scan non-ui component directories.
+			// Top-level components in app/components only.
 			// shadcn-nuxt handles app/components/ui via its own registration.
 			{
+				path: "~/components",
+				pattern: "*.{vue,ts,tsx,js,jsx,mts,mjs}",
+				prefix: "",
+			},
+			{
 				path: "~/components/layout",
+				prefix: "",
+			},
+			{
+				path: "~/components/home",
 				prefix: "",
 			},
 		],
@@ -146,11 +156,6 @@ export default defineNuxtConfig({
 		componentDir: '@/components/ui'
 	},
 	colorMode: { classSuffix: '', preference: 'dark', fallback: 'dark' },
-	tres: {
-		devtools: false,
-		glsl: true,
-		renderer: 'webgl'
-	},
 	icon: {
 		clientBundle: { scan: true },
 		serverBundle: false,

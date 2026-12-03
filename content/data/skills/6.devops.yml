@@ -1,0 +1,13 @@
+title:
+  en: DevOps & Cloud
+  ar: الحوسبة السحابية والتشغيل
+order: 6
+items:
+  - { name: Docker, icon: "simple-icons:docker", level: 80 }
+  - { name: Kubernetes, icon: "simple-icons:kubernetes", level: 60, learning: true }
+  - { name: AWS, icon: "simple-icons:amazonwebservices", level: 70 }
+  - { name: Vercel, icon: "simple-icons:vercel", level: 88 }
+  - { name: GitHub Actions, icon: "simple-icons:githubactions", level: 82 }
+  - { name: Nginx, icon: "simple-icons:nginx", level: 75 }
+  - { name: Terraform, icon: "simple-icons:terraform", level: 35, learning: true }
+  - { name: Linux, icon: "simple-icons:linux", level: 85 }

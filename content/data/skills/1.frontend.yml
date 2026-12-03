@@ -3,8 +3,15 @@ title:
   ar: الواجهات الأمامية
 order: 1
 items:
-  - { name: Vue 3, icon: "simple-icons:vuedotjs" }
-  - { name: Nuxt, icon: "simple-icons:nuxtdotjs" }
-  - { name: TypeScript, icon: "simple-icons:typescript" }
-  - { name: Tailwind CSS, icon: "simple-icons:tailwindcss" }
-  - { name: shadcn-vue, icon: "simple-icons:shadcnui" }
+  - { name: Vue 3, icon: "simple-icons:vuedotjs", level: 95 }
+  - { name: Nuxt, icon: "simple-icons:nuxtdotjs", level: 92 }
+  - { name: TypeScript, icon: "simple-icons:typescript", level: 90 }
+  - { name: JavaScript, icon: "simple-icons:javascript", level: 95 }
+  - { name: HTML5, icon: "simple-icons:html5", level: 95 }
+  - { name: CSS3, icon: "simple-icons:css3", level: 90 }
+  - { name: Tailwind CSS, icon: "simple-icons:tailwindcss", level: 92 }
+  - { name: shadcn-vue, icon: "simple-icons:shadcnui", level: 85 }
+  - { name: Pinia, icon: "simple-icons:pinia", level: 85 }
+  - { name: VueUse, icon: "simple-icons:vueuse", level: 80 }
+  - { name: Three.js, icon: "simple-icons:threedotjs", level: 40, learning: true }
+  - { name: PWA, icon: "material-symbols:install-mobile", level: 75 }

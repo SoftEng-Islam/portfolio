@@ -3,8 +3,13 @@ title:
   ar: الأدوات
 order: 4
 items:
-  - { name: Git, icon: "simple-icons:git" }
-  - { name: GitHub, icon: "simple-icons:github" }
-  - { name: Zed, icon: "simple-icons:zedindustries" }
-  - { name: NixOS, icon: "simple-icons:nixos" }
-  - { name: Shell scripting, icon: "material-symbols:terminal" }
+  - { name: Git, icon: "simple-icons:git", level: 92 }
+  - { name: GitHub, icon: "simple-icons:github", level: 90 }
+  - { name: GitLab, icon: "simple-icons:gitlab", level: 75 }
+  - { name: VS Code, icon: "simple-icons:visualstudiocode", level: 90 }
+  - { name: Zed, icon: "simple-icons:zedindustries", level: 70 }
+  - { name: Neovim, icon: "simple-icons:neovim", level: 65 }
+  - { name: pnpm, icon: "simple-icons:pnpm", level: 88 }
+  - { name: NixOS, icon: "simple-icons:nixos", level: 72 }
+  - { name: Shell scripting, icon: "material-symbols:terminal", level: 78 }
+  - { name: Linux, icon: "simple-icons:linux", level: 85 }

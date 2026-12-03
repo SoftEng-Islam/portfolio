@@ -12,6 +12,141 @@
 		"role": "Web developer & UI/UX designer",
 		"cta": "Get in touch"
 	},
+	"header": {
+		"downloadCv": "Download CV",
+		"colorTheme": "Color theme",
+		"language": "Language",
+		"navigation": "Main navigation",
+		"openMenu": "Open menu",
+		"closeMenu": "Close menu"
+	},
+	"themes": {
+		"default": "Default",
+		"depthfold": "DepthFold",
+		"ocean": "Ocean",
+		"forest": "Forest",
+		"sunset": "Sunset",
+		"violet": "Violet"
+	},
+	"blog": {
+		"empty": "No posts yet."
+	},
+	"contact": {
+		"description": "Have a project in mind? Let's talk."
+	},
+	"skills": {
+		"subtitle": "The tools and technologies I use every day — and what I'm currently exploring.",
+		"learning": "Now exploring"
+	},
+	"home": {
+		"whoami": {
+			"title": "Who am I?",
+			"intro": "I'm Islam — a freelance web developer and UI/UX designer. I turn ideas into fast, clean, accessible websites with Vue and Nuxt."
+		},
+		"resume": {
+			"title": "CV & Resume",
+			"description": "A snapshot of my experience, projects and the tools I work with.",
+			"download": "Download CV",
+			"viewProjects": "View projects"
+		},
+		"why": {
+			"title": "Why me",
+			"items": [
+				{
+					"icon": "lucide:layers",
+					"title": "Clean, modern stack",
+					"description": "Vue 3, Nuxt & TypeScript — maintainable, scalable codebases built to last, not quick hacks."
+				},
+				{
+					"icon": "lucide:pen-tool",
+					"title": "Design-driven UI/UX",
+					"description": "Interfaces crafted in Figma first, then engineered pixel-perfect. Every detail intentional."
+				},
+				{
+					"icon": "lucide:zap",
+					"title": "Fast, reliable delivery",
+					"description": "Fixed timelines, weekly progress updates and structured revisions — you always know where things stand."
+				}
+			]
+		},
+		"services": {
+			"title": "Services",
+			"subtitle": "What I can do for you — from first sketch to production."
+		},
+		"skills": {
+			"title": "Skills & technologies",
+			"subtitle": "The tools and technologies I use every day."
+		},
+		"work": {
+			"title": "Let's work together",
+			"description": "Have a project in mind? I'd love to hear about it — let's build something great.",
+			"cta": "Start a project"
+		},
+		"about": {
+			"title": "About me",
+			"bio": "I started building for the web because I loved making things people actually use. Today I help startups and small businesses ship beautiful, performant products — from landing pages to full platforms.",
+			"timelineTitle": "Journey"
+		},
+		"overview": {
+			"title": "Fast overview",
+			"stats": [
+				{
+					"value": "3+",
+					"label": "Years of experience"
+				},
+				{
+					"value": "15+",
+					"label": "Projects shipped"
+				},
+				{
+					"value": "8+",
+					"label": "Happy clients"
+				},
+				{
+					"value": "20+",
+					"label": "Technologies"
+				}
+			]
+		},
+		"recent": {
+			"title": "Recent work",
+			"subtitle": "A few projects I'm proud of.",
+			"viewAll": "View all projects"
+		},
+		"faq": {
+			"title": "FAQ",
+			"subtitle": "Quick answers to what clients usually ask before hiring.",
+			"items": [
+				{
+					"q": "How long does a project take?",
+					"a": "Most projects take 2–6 weeks depending on scope. After our first call I'll send a clear timeline with milestones, so you always know what's happening and when."
+				},
+				{
+					"q": "How many revisions are included?",
+					"a": "Every project includes two structured revision rounds. Small tweaks outside those are usually quick — I don't believe in endless back-and-forth."
+				},
+				{
+					"q": "How does payment work?",
+					"a": "50% upfront to secure your spot in my schedule, and 50% on delivery. For longer projects we can split it into milestone-based payments."
+				},
+				{
+					"q": "What tools and stack do you use?",
+					"a": "Vue 3, Nuxt, TypeScript and Tailwind on the frontend; Node.js and modern APIs on the backend. Design happens in Figma, and everything lives in Git."
+				},
+				{
+					"q": "Do you offer support after launch?",
+					"a": "Yes. Every project comes with a 30-day bug-fix window, and I offer ongoing maintenance plans for updates, monitoring and small improvements."
+				}
+			]
+		}
+	},
+	"footer": {
+		"tagline": "Freelance web developer & UI/UX designer.",
+		"quickLinks": "Quick links",
+		"ctaTitle": "Have a project in mind?",
+		"ctaButton": "Let's talk",
+		"rights": "All rights reserved."
+	},
 	"nuxtSiteConfig": {
 		"name": "Islam Ahmed",
 		"description": "Freelance web developer and UI/UX designer. I build fast, clean websites with Vue and Nuxt."

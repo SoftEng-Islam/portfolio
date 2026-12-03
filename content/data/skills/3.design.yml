@@ -3,6 +3,10 @@ title:
   ar: التصميم
 order: 3
 items:
-  - { name: Figma, icon: "simple-icons:figma" }
-  - { name: UI/UX design, icon: "material-symbols:design-services-outline" }
-  - { name: Responsive layouts, icon: "material-symbols:devices-outline" }
+  - { name: Figma, icon: "simple-icons:figma", level: 88 }
+  - { name: UI/UX design, icon: "material-symbols:design-services-outline", level: 90 }
+  - { name: Design systems, icon: "material-symbols:style", level: 82 }
+  - { name: Prototyping, icon: "material-symbols:gesture", level: 80 }
+  - { name: Responsive layouts, icon: "material-symbols:devices-outline", level: 92 }
+  - { name: Accessibility, icon: "material-symbols:accessible", level: 75 }
+  - { name: Motion design, icon: "material-symbols:animation", level: 55, learning: true }

@@ -1,0 +1,12 @@
+title:
+  en: Testing & Quality
+  ar: الاختبار والجودة
+order: 7
+items:
+  - { name: Vitest, icon: "simple-icons:vitest", level: 82 }
+  - { name: Playwright, icon: "simple-icons:playwright", level: 78 }
+  - { name: Cypress, icon: "simple-icons:cypress", level: 70 }
+  - { name: ESLint, icon: "simple-icons:eslint", level: 88 }
+  - { name: Prettier, icon: "simple-icons:prettier", level: 90 }
+  - { name: Type checking, icon: "material-symbols:checklist", level: 90 }
+  - { name: TDD, icon: "material-symbols:repeat", level: 65 }

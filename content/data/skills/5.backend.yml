@@ -1,0 +1,13 @@
+title:
+  en: Backend
+  ar: الواجهات الخلفية
+order: 5
+items:
+  - { name: Node.js, icon: "simple-icons:nodedotjs", level: 88 }
+  - { name: Express, icon: "simple-icons:express", level: 85 }
+  - { name: NestJS, icon: "simple-icons:nestjs", level: 75 }
+  - { name: GraphQL, icon: "simple-icons:graphql", level: 60 }
+  - { name: REST APIs, icon: "material-symbols:api", level: 90 }
+  - { name: gRPC, icon: "material-symbols:cable", level: 30, learning: true }
+  - { name: WebSockets, icon: "material-symbols:cable", level: 78 }
+  - { name: Authentication, icon: "material-symbols:lock", level: 82 }

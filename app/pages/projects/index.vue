@@ -1,34 +1,66 @@
 <script setup lang="ts">
-const { t, locale } = useI18n()
+import type { TiltTone } from "~/lib/tilt-tone";
 
-// One collection per language: projects_en / projects_ar.
-// The `as` cast is safe because both collections share one schema.
+const { t, locale } = useI18n();
+const localePath = useLocalePath();
+const tones: TiltTone[] = ["mint", "violet", "solar", "ocean", "prism", "void"];
+
 const { data: projects } = await useAsyncData(
 	() => `projects-${locale.value}`,
-	() =>
-		queryCollection(`projects_${locale.value}` as 'projects_en')
-			.order('order', 'ASC')
-			.all(),
+	async () => {
+		const all = await queryCollection("content").all();
+		return all
+			.filter(
+				(post) =>
+					post.path?.includes(`/${locale.value}/projects/`) &&
+					post.draft !== true,
+			)
+			.sort(
+				(a, b) =>
+					(a.order ?? 999) - (b.order ?? 999) ||
+					new Date(a.date ?? 0).getTime() - new Date(b.date ?? 0).getTime(),
+			)
+			.map((post) => ({
+				...post,
+				slug: post.path?.split(`/${locale.value}/projects/`)[1] ?? "",
+			}));
+	},
 	{ watch: [locale] },
-)
+);
+
+useSeoMeta({ title: () => t("nav.projects") });
 </script>
 
 <template>
 	<main class="mx-auto max-w-5xl px-6 py-24">
-		<h1 class="text-5xl font-bold">{{ t('nav.projects') }}</h1>
+		<h1 class="df-gradient-text text-5xl font-extrabold">{{ t("nav.projects") }}</h1>
 
 		<ul class="mt-12 grid gap-6 md:grid-cols-2">
-			<li v-for="project in projects" :key="project.path" class="rounded-2xl border bg-card p-8">
-				<!-- project.path already includes /ar for Arabic, so no localePath() here -->
-				<NuxtLink :to="project.path" class="text-2xl font-semibold">
-					{{ project.title }}
-				</NuxtLink>
-				<p class="mt-3 text-muted-foreground">{{ project.description }}</p>
-				<ul class="mt-5 flex flex-wrap gap-2">
-					<li v-for="tag in project.tags" :key="tag" class="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary">
-						{{ tag }}
-					</li>
-				</ul>
+			<li
+				v-for="(project, i) in projects"
+				:key="project.path"
+				class="h-full"
+			>
+				<RevealOnScroll class="h-full">
+				<TiltCard :tone="tones[i % tones.length]">
+					<NuxtLink
+						:to="localePath(`/projects/${project.slug}`)"
+						class="df-title text-2xl"
+					>
+						{{ project.title }}
+					</NuxtLink>
+					<p class="df-text">{{ project.description }}</p>
+					<ul class="df-tags">
+						<li
+							v-for="tag in project.tags"
+							:key="tag"
+							class="df-tag"
+						>
+							{{ tag }}
+						</li>
+					</ul>
+				</TiltCard>
+				</RevealOnScroll>
 			</li>
 		</ul>
 	</main>

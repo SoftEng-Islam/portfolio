@@ -30,3 +30,853 @@ html {
 		@apply bg-background text-foreground;
 	}
 }
+
+/*
+ * Portfolio color themes — full shadcn-style palettes.
+ * Each theme overrides the complete set of theme variables (same tokens the
+ * shadcn theme generator emits) for both light and dark mode.
+ */
+
+/* Ocean — hue 250 */
+:root[data-theme='ocean'] {
+	--background: oklch(0.98 0.012 250);
+	--foreground: oklch(0.24 0.025 250);
+	--card: oklch(1 0.005 250);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: oklch(0.52 0.18 250);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.94 0.03 250);
+	--secondary-foreground: oklch(0.33 0.07 250);
+	--muted: oklch(0.95 0.02 250);
+	--muted-foreground: oklch(0.52 0.04 250);
+	--accent: oklch(0.93 0.045 250);
+	--accent-foreground: oklch(0.33 0.08 250);
+	--border: oklch(0.89 0.025 250);
+	--input: oklch(0.89 0.025 250);
+	--ring: var(--primary);
+	--chart-1: oklch(0.6 0.18 250);
+	--chart-2: oklch(0.65 0.17 290);
+	--chart-3: oklch(0.6 0.16 10);
+	--chart-4: oklch(0.7 0.15 90);
+	--chart-5: oklch(0.65 0.16 190);
+	--sidebar: oklch(0.97 0.015 250);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+}
+
+.dark[data-theme='ocean'] {
+	--background: oklch(0.17 0.015 250);
+	--foreground: oklch(0.93 0.012 250);
+	--card: oklch(0.21 0.015 250);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: oklch(0.74 0.14 240);
+	--primary-foreground: oklch(0.18 0.02 250);
+	--secondary: oklch(0.27 0.025 250);
+	--secondary-foreground: oklch(0.9 0.02 250);
+	--muted: oklch(0.27 0.02 250);
+	--muted-foreground: oklch(0.68 0.025 250);
+	--accent: oklch(0.28 0.04 250);
+	--accent-foreground: oklch(0.9 0.02 250);
+	--border: oklch(1 0.01 250 / 10%);
+	--input: oklch(1 0.01 250 / 15%);
+	--ring: var(--primary);
+	--chart-1: oklch(0.72 0.15 250);
+	--chart-2: oklch(0.7 0.14 290);
+	--chart-3: oklch(0.7 0.13 10);
+	--chart-4: oklch(0.72 0.13 90);
+	--chart-5: oklch(0.7 0.14 190);
+	--sidebar: oklch(0.19 0.015 250);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+}
+
+/* Forest — hue 160 */
+:root[data-theme='forest'] {
+	--background: oklch(0.98 0.012 160);
+	--foreground: oklch(0.24 0.025 160);
+	--card: oklch(1 0.005 160);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: oklch(0.52 0.14 160);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.94 0.03 160);
+	--secondary-foreground: oklch(0.33 0.06 160);
+	--muted: oklch(0.95 0.02 160);
+	--muted-foreground: oklch(0.52 0.035 160);
+	--accent: oklch(0.93 0.045 160);
+	--accent-foreground: oklch(0.33 0.07 160);
+	--border: oklch(0.89 0.02 160);
+	--input: oklch(0.89 0.02 160);
+	--ring: var(--primary);
+	--chart-1: oklch(0.6 0.16 160);
+	--chart-2: oklch(0.65 0.16 200);
+	--chart-3: oklch(0.6 0.15 280);
+	--chart-4: oklch(0.7 0.14 0);
+	--chart-5: oklch(0.65 0.15 100);
+	--sidebar: oklch(0.97 0.015 160);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+}
+
+.dark[data-theme='forest'] {
+	--background: oklch(0.17 0.015 160);
+	--foreground: oklch(0.93 0.012 160);
+	--card: oklch(0.21 0.015 160);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: oklch(0.75 0.16 160);
+	--primary-foreground: oklch(0.18 0.03 160);
+	--secondary: oklch(0.27 0.025 160);
+	--secondary-foreground: oklch(0.9 0.02 160);
+	--muted: oklch(0.27 0.02 160);
+	--muted-foreground: oklch(0.68 0.025 160);
+	--accent: oklch(0.28 0.04 160);
+	--accent-foreground: oklch(0.9 0.02 160);
+	--border: oklch(1 0.01 160 / 10%);
+	--input: oklch(1 0.01 160 / 15%);
+	--ring: var(--primary);
+	--chart-1: oklch(0.72 0.15 160);
+	--chart-2: oklch(0.7 0.14 200);
+	--chart-3: oklch(0.7 0.13 280);
+	--chart-4: oklch(0.72 0.13 0);
+	--chart-5: oklch(0.7 0.14 100);
+	--sidebar: oklch(0.19 0.015 160);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+}
+
+/* Sunset — hue 50 */
+:root[data-theme='sunset'] {
+	--background: oklch(0.98 0.014 60);
+	--foreground: oklch(0.24 0.03 50);
+	--card: oklch(1 0.006 60);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: oklch(0.55 0.19 50);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.94 0.035 60);
+	--secondary-foreground: oklch(0.33 0.08 50);
+	--muted: oklch(0.95 0.02 60);
+	--muted-foreground: oklch(0.52 0.04 50);
+	--accent: oklch(0.93 0.05 60);
+	--accent-foreground: oklch(0.33 0.09 50);
+	--border: oklch(0.89 0.025 60);
+	--input: oklch(0.89 0.025 60);
+	--ring: var(--primary);
+	--chart-1: oklch(0.62 0.18 50);
+	--chart-2: oklch(0.65 0.16 85);
+	--chart-3: oklch(0.6 0.15 165);
+	--chart-4: oklch(0.7 0.14 245);
+	--chart-5: oklch(0.65 0.16 345);
+	--sidebar: oklch(0.97 0.015 60);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+}
+
+.dark[data-theme='sunset'] {
+	--background: oklch(0.17 0.015 50);
+	--foreground: oklch(0.93 0.015 50);
+	--card: oklch(0.21 0.015 50);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: oklch(0.74 0.17 55);
+	--primary-foreground: oklch(0.18 0.03 50);
+	--secondary: oklch(0.27 0.025 55);
+	--secondary-foreground: oklch(0.9 0.02 55);
+	--muted: oklch(0.27 0.02 55);
+	--muted-foreground: oklch(0.68 0.025 55);
+	--accent: oklch(0.28 0.045 55);
+	--accent-foreground: oklch(0.9 0.02 55);
+	--border: oklch(1 0.01 55 / 10%);
+	--input: oklch(1 0.01 55 / 15%);
+	--ring: var(--primary);
+	--chart-1: oklch(0.72 0.16 50);
+	--chart-2: oklch(0.7 0.14 85);
+	--chart-3: oklch(0.7 0.13 165);
+	--chart-4: oklch(0.72 0.13 245);
+	--chart-5: oklch(0.7 0.14 345);
+	--sidebar: oklch(0.19 0.015 55);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+}
+
+/* Violet — hue 300 */
+:root[data-theme='violet'] {
+	--background: oklch(0.98 0.012 300);
+	--foreground: oklch(0.24 0.025 300);
+	--card: oklch(1 0.005 300);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: oklch(0.5 0.2 300);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.94 0.035 300);
+	--secondary-foreground: oklch(0.32 0.08 300);
+	--muted: oklch(0.95 0.02 300);
+	--muted-foreground: oklch(0.52 0.04 300);
+	--accent: oklch(0.93 0.05 300);
+	--accent-foreground: oklch(0.32 0.09 300);
+	--border: oklch(0.89 0.025 300);
+	--input: oklch(0.89 0.025 300);
+	--ring: var(--primary);
+	--chart-1: oklch(0.6 0.19 300);
+	--chart-2: oklch(0.65 0.16 340);
+	--chart-3: oklch(0.62 0.15 60);
+	--chart-4: oklch(0.65 0.15 140);
+	--chart-5: oklch(0.68 0.15 220);
+	--sidebar: oklch(0.97 0.015 300);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+}
+
+.dark[data-theme='violet'] {
+	--background: oklch(0.17 0.015 300);
+	--foreground: oklch(0.93 0.012 300);
+	--card: oklch(0.21 0.015 300);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: oklch(0.74 0.16 300);
+	--primary-foreground: oklch(0.18 0.03 300);
+	--secondary: oklch(0.27 0.025 300);
+	--secondary-foreground: oklch(0.9 0.02 300);
+	--muted: oklch(0.27 0.02 300);
+	--muted-foreground: oklch(0.68 0.025 300);
+	--accent: oklch(0.28 0.045 300);
+	--accent-foreground: oklch(0.9 0.02 300);
+	--border: oklch(1 0.01 300 / 10%);
+	--input: oklch(1 0.01 300 / 15%);
+	--ring: var(--primary);
+	--chart-1: oklch(0.72 0.16 300);
+	--chart-2: oklch(0.7 0.14 340);
+	--chart-3: oklch(0.7 0.13 60);
+	--chart-4: oklch(0.72 0.13 140);
+	--chart-5: oklch(0.7 0.14 220);
+	--sidebar: oklch(0.19 0.015 300);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+}
+/* ============================================================
+ * DepthFold — neon glass · 3D cards · dark-first aesthetic
+ * Ported from ./3d-cards (DepthFold card lab)
+ * ============================================================ */
+
+/* ——— Palette (light fallback) ——— */
+:root[data-theme='depthfold'] {
+	--background: #f2fbf8;
+	--foreground: #0a2e28;
+	--card: #ffffff;
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: #0e9f83;
+	--primary-foreground: #03211b;
+	--secondary: #e2f6ef;
+	--secondary-foreground: #0a5c4c;
+	--muted: #e9f7f2;
+	--muted-foreground: #4d7a70;
+	--accent: #dff3ec;
+	--accent-foreground: #0a5c4c;
+	--border: #d5ece4;
+	--input: #d5ece4;
+	--ring: #0e9f83;
+	--chart-1: #00c896;
+	--chart-2: #a855f7;
+	--chart-3: #f472b6;
+	--chart-4: #fbbf24;
+	--chart-5: #22d3ee;
+	--sidebar: #eefaf5;
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+	--radius: 0.875rem;
+}
+
+/* ——— Palette (dark — the DepthFold look) ——— */
+.dark[data-theme='depthfold'] {
+	--background: #040807;
+	--foreground: #e8fff8;
+	--card: #0a1a22;
+	--card-foreground: var(--foreground);
+	--popover: #0c1e29;
+	--popover-foreground: var(--foreground);
+	--primary: #00ffd6;
+	--primary-foreground: #03231c;
+	--secondary: #10222f;
+	--secondary-foreground: #b4ffe8;
+	--muted: #0d2029;
+	--muted-foreground: #8fd8c8;
+	--accent: #122b3d;
+	--accent-foreground: #e8fff8;
+	--border: rgb(255 255 255 / 10%);
+	--input: rgb(255 255 255 / 15%);
+	--ring: #00ffd6;
+	--chart-1: #00ffd6;
+	--chart-2: #a855f7;
+	--chart-3: #f472b6;
+	--chart-4: #fbbf24;
+	--chart-5: #22d3ee;
+	--sidebar: #07131b;
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+	--radius: 1rem;
+}
+
+/* ——— Ambient canvas ——— */
+/* Dark: neon washes over the deep canvas */
+html.dark[data-theme='depthfold'] body {
+	background-image:
+		radial-gradient(ellipse 90% 60% at 10% -10%, rgba(0, 255, 214, 0.14), transparent 50%),
+		radial-gradient(ellipse 70% 50% at 95% 10%, rgba(192, 132, 252, 0.14), transparent 45%),
+		radial-gradient(ellipse 60% 40% at 50% 110%, rgba(8, 226, 96, 0.1), transparent 45%);
+	background-attachment: fixed;
+}
+
+/* Light: barely-there mint/violet washes */
+html[data-theme='depthfold']:not(.dark) body {
+	background-image:
+		radial-gradient(ellipse 90% 60% at 10% -10%, rgba(14, 159, 131, 0.07), transparent 50%),
+		radial-gradient(ellipse 70% 50% at 95% 10%, rgba(124, 58, 237, 0.06), transparent 45%);
+	background-attachment: fixed;
+}
+
+html[data-theme='depthfold'] body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	background-image:
+		linear-gradient(rgba(0, 255, 214, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(0, 255, 214, 0.035) 1px, transparent 1px);
+	background-size: 48px 48px;
+	pointer-events: none;
+	z-index: 0;
+	mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black, transparent);
+	-webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black, transparent);
+}
+
+html[data-theme='depthfold']:not(.dark) body::before {
+	background-image:
+		linear-gradient(rgba(13, 148, 136, 0.05) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(13, 148, 136, 0.05) 1px, transparent 1px);
+}
+
+html[data-theme='depthfold'] body > * {
+	position: relative;
+	z-index: 1;
+}
+
+/* ——— Chrome polish ——— */
+html.dark[data-theme='depthfold'] ::selection {
+	background: rgba(0, 255, 214, 0.35);
+	color: #eafff8;
+}
+
+html.dark[data-theme='depthfold'] header {
+	border-bottom: 1px solid transparent;
+	border-image: linear-gradient(90deg, transparent, rgba(0, 255, 214, 0.35), rgba(192, 132, 252, 0.35), transparent) 1;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.df-brand {
+	background: linear-gradient(105deg, #5eead4, #a78bfa 45%, #f9a8d4);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	filter: drop-shadow(0 0 16px rgba(0, 255, 214, 0.3));
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+html.dark[data-theme='depthfold'] footer {
+	border-top: 1px solid transparent;
+	border-image: linear-gradient(90deg, transparent, rgba(0, 255, 214, 0.3), rgba(192, 132, 252, 0.3), transparent) 1;
+}
+
+html.dark[data-theme='depthfold'] .bg-primary:not(.bg-primary\/10):not(.bg-primary\/15) {
+	box-shadow:
+		0 0 24px rgba(0, 255, 214, 0.22),
+		inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* ——— Gradient display text ——— */
+.df-gradient-text {
+	background: var(--df-heading-bg, linear-gradient(120deg, #5eead4 0%, #86efac 28%, #d8b4fe 62%, #fda4af));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.18));
+}
+
+html[data-theme='depthfold'] h1,
+html[data-theme='depthfold'] h2 {
+	letter-spacing: -0.02em;
+}
+
+/* ——— Scroll reveal ——— */
+.df-reveal {
+	opacity: 0;
+	transform: translateY(22px);
+	transition:
+		opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.df-reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.df-reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
+/* ——— 3D tilt card (DepthFold ux-card port) ——— */
+.df-tilt-parent {
+	height: 100%;
+	perspective: 1000px;
+	perspective-origin: 50% 50%;
+}
+
+.df-tilt-card {
+	position: relative;
+	height: 100%;
+	min-height: 13rem;
+	border-radius: 28px;
+	background: var(--df-grad);
+	transform-style: preserve-3d;
+	transition:
+		transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.55s ease;
+	box-shadow:
+		0 24px 50px rgba(0, 40, 30, 0.35),
+		0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+	overflow: hidden;
+}
+
+.df-tilt-parent:hover .df-tilt-card,
+.df-tilt-parent:focus-within .df-tilt-card {
+	transform: rotate3d(1, 1, 0, 10deg);
+	box-shadow:
+		0 28px 56px rgba(0, 0, 0, 0.5),
+		0 0 60px var(--df-glow),
+		0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+}
+
+/* Glass sheen */
+.df-glass {
+	position: absolute;
+	inset: 6px;
+	border-radius: 24px;
+	background: linear-gradient(0deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.7) 100%);
+	transform: translate3d(0, 0, 25px);
+	border-inline-start: 1px solid rgba(255, 255, 255, 0.7);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+	pointer-events: none;
+	transition: all 0.5s ease-in-out;
+}
+
+.df-tone--void .df-glass {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(15, 23, 42, 0.5) 100%);
+	border-color: rgba(148, 163, 184, 0.25);
+}
+
+/* Orbit rings */
+.df-orbits {
+	position: absolute;
+	inset-inline-end: 0;
+	top: 0;
+	transform-style: preserve-3d;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.df-orbit {
+	position: absolute;
+	top: 10px;
+	inset-inline-end: 10px;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--df-orbit);
+	box-shadow: rgba(100, 100, 111, 0.25) -10px 10px 24px 0;
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	transition: transform 0.5s ease-in-out;
+}
+
+.df-orbit:nth-child(1) {
+	width: 72px;
+	transform: translate3d(0, 0, 20px);
+}
+
+.df-orbit:nth-child(2) {
+	width: 52px;
+	top: 17px;
+	inset-inline-end: 17px;
+	transform: translate3d(0, 0, 40px);
+	transition-delay: 0.05s;
+}
+
+.df-orbit:nth-child(3) {
+	width: 34px;
+	top: 26px;
+	inset-inline-end: 26px;
+	transform: translate3d(0, 0, 60px);
+	transition-delay: 0.1s;
+}
+
+.df-tilt-parent:hover .df-orbit:nth-child(2) {
+	transform: translate3d(0, 0, 60px);
+}
+
+.df-tilt-parent:hover .df-orbit:nth-child(3) {
+	transform: translate3d(0, 0, 90px);
+}
+
+/* Card content */
+.df-card {
+	position: relative;
+	z-index: 3;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	padding: 4.5rem 1.4rem 1.4rem;
+	transform: translate3d(0, 0, 26px);
+}
+
+.df-title {
+	color: var(--df-title);
+	font-weight: 800;
+	font-size: 1.1rem;
+	letter-spacing: -0.02em;
+}
+
+a.df-title:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.df-text {
+	color: var(--df-body);
+	font-size: 0.9rem;
+	line-height: 1.55;
+	font-weight: 600;
+	flex: 1;
+}
+
+.df-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.df-tag {
+	display: inline-block;
+	border-radius: 999px;
+	padding: 0.2rem 0.7rem;
+	font-size: 0.72rem;
+	font-weight: 700;
+	background: var(--df-tag-bg);
+	color: var(--df-tag-fg);
+}
+
+.df-icon-chip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.45);
+	border: 1px solid rgba(255, 255, 255, 0.6);
+	color: var(--df-title);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.df-tone--void .df-icon-chip {
+	background: rgba(148, 163, 184, 0.15);
+	border-color: rgba(148, 163, 184, 0.3);
+	color: #e2e8f0;
+}
+
+/* ——— Tone variants (from 3d-cards style.css) ——— */
+.df-tone--mint {
+	--df-grad: linear-gradient(135deg, #00ffd6 0%, #08e260 100%);
+	--df-title: #006b48;
+	--df-body: rgba(0, 110, 70, 0.88);
+	--df-tag-bg: rgba(255, 255, 255, 0.55);
+	--df-tag-fg: #065f46;
+	--df-orbit: rgba(0, 249, 203, 0.35);
+	--df-glow: rgba(0, 255, 214, 0.35);
+}
+
+.df-tone--violet {
+	--df-grad: linear-gradient(145deg, #a855f7 0%, #6366f1 40%, #ec4899 100%);
+	--df-title: #3b0764;
+	--df-body: rgba(59, 7, 100, 0.88);
+	--df-tag-bg: rgba(255, 255, 255, 0.5);
+	--df-tag-fg: #4c1d95;
+	--df-orbit: rgba(216, 180, 254, 0.5);
+	--df-glow: rgba(168, 85, 247, 0.4);
+}
+
+.df-tone--solar {
+	--df-grad: linear-gradient(135deg, #fbbf24 0%, #f97316 45%, #dc2626 100%);
+	--df-title: #7c2d12;
+	--df-body: rgba(124, 45, 18, 0.9);
+	--df-tag-bg: rgba(255, 255, 255, 0.5);
+	--df-tag-fg: #7c2d12;
+	--df-orbit: rgba(254, 243, 199, 0.55);
+	--df-glow: rgba(249, 115, 22, 0.4);
+}
+
+.df-tone--ocean {
+	--df-grad: linear-gradient(155deg, #22d3ee 0%, #0284c7 50%, #1e3a8a 100%);
+	--df-title: #0c4a6e;
+	--df-body: rgba(12, 74, 110, 0.9);
+	--df-tag-bg: rgba(255, 255, 255, 0.5);
+	--df-tag-fg: #0c4a6e;
+	--df-orbit: rgba(125, 211, 252, 0.5);
+	--df-glow: rgba(34, 211, 238, 0.35);
+}
+
+.df-tone--prism {
+	--df-grad: conic-gradient(from 200deg at 65% 35%, #22d3ee, #818cf8, #f472b6, #facc15, #22d3ee);
+	--df-title: #0f172a;
+	--df-body: rgba(15, 23, 42, 0.9);
+	--df-tag-bg: rgba(255, 255, 255, 0.55);
+	--df-tag-fg: #1e293b;
+	--df-orbit: rgba(255, 255, 255, 0.5);
+	--df-glow: rgba(244, 114, 182, 0.35);
+}
+
+.df-tone--void {
+	--df-grad: linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+	--df-title: #5eead4;
+	--df-body: rgba(203, 213, 225, 0.85);
+	--df-tag-bg: rgba(255, 255, 255, 0.12);
+	--df-tag-fg: #c4b5fd;
+	--df-orbit: rgba(167, 139, 250, 0.3);
+	--df-glow: rgba(192, 132, 252, 0.35);
+	box-shadow:
+		0 0 0 1px rgba(167, 139, 250, 0.35),
+		0 24px 50px rgba(0, 40, 30, 0.35);
+}
+
+/* Light-mode fallbacks for neon gradient text */
+html[data-theme='depthfold']:not(.dark) .df-gradient-text {
+	--df-heading-bg: linear-gradient(120deg, #0d9488 0%, #7c3aed 55%, #db2777 100%);
+	filter: none;
+}
+
+html[data-theme='depthfold']:not(.dark) .df-brand {
+	background: linear-gradient(105deg, #0d9488, #7c3aed 45%, #db2777);
+	filter: none;
+}
+
+/* ——— Light-mode card refinements ——— */
+html[data-theme='depthfold']:not(.dark) .df-tilt-card {
+	box-shadow:
+		0 16px 36px rgba(10, 46, 40, 0.12),
+		0 0 0 1px rgba(13, 148, 136, 0.12) inset;
+}
+
+html[data-theme='depthfold']:not(.dark) .df-tilt-parent:hover .df-tilt-card,
+html[data-theme='depthfold']:not(.dark) .df-tilt-parent:focus-within .df-tilt-card {
+	box-shadow:
+		0 24px 48px rgba(10, 46, 40, 0.2),
+		0 0 0 1px rgba(13, 148, 136, 0.25) inset;
+}
+
+html[data-theme='depthfold']:not(.dark) .df-glass {
+	background: linear-gradient(0deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.55) 100%);
+	border-color: rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme='depthfold']:not(.dark) .df-orbit {
+	box-shadow: rgba(100, 100, 111, 0.15) -8px 8px 18px 0;
+}
+
+/* ——— Skills page: proficiency rows + learning pulse ——— */
+.df-skill-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+}
+
+.df-skill {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: var(--df-body);
+}
+
+.df-skill-name {
+	flex: 0 0 auto;
+	white-space: nowrap;
+}
+
+.df-skill-bar {
+	flex: 1;
+	min-width: 2rem;
+	height: 6px;
+	border-radius: 999px;
+	background: var(--df-tag-bg);
+	overflow: hidden;
+}
+
+.df-skill-fill {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--df-tag-fg);
+	transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.df-learning-dot {
+	display: inline-block;
+	width: 0.55rem;
+	height: 0.55rem;
+	border-radius: 50%;
+	background: var(--primary);
+	box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 70%, transparent);
+	animation: df-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes df-pulse {
+	0%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0.45;
+		transform: scale(0.8);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.df-learning-dot {
+		animation: none;
+	}
+
+	.df-skill-fill {
+		transition: none;
+	}
+}
+
+
+/* ——— Heading gradient accents — one per color theme, per mode ——— */
+:root {
+	--df-heading-bg: linear-gradient(120deg, #1e293b 0%, #0369a1 55%, #7c3aed 100%);
+}
+
+.dark {
+	--df-heading-bg: linear-gradient(120deg, #e2e8f0 0%, #38bdf8 55%, #a78bfa 100%);
+}
+
+:root[data-theme='ocean'] {
+	--df-heading-bg: linear-gradient(120deg, #0369a1 0%, #2563eb 55%, #8b5cf6 100%);
+}
+
+.dark[data-theme='ocean'] {
+	--df-heading-bg: linear-gradient(120deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+}
+
+:root[data-theme='forest'] {
+	--df-heading-bg: linear-gradient(120deg, #047857 0%, #0d9488 55%, #65a30d 100%);
+}
+
+.dark[data-theme='forest'] {
+	--df-heading-bg: linear-gradient(120deg, #34d399 0%, #4ade80 55%, #a3e635 100%);
+}
+
+:root[data-theme='sunset'] {
+	--df-heading-bg: linear-gradient(120deg, #ea580c 0%, #db2777 55%, #7c3aed 100%);
+}
+
+.dark[data-theme='sunset'] {
+	--df-heading-bg: linear-gradient(120deg, #fb923c 0%, #f472b6 55%, #c084fc 100%);
+}
+
+:root[data-theme='violet'] {
+	--df-heading-bg: linear-gradient(120deg, #6d28d9 0%, #c026d3 55%, #db2777 100%);
+}
+
+.dark[data-theme='violet'] {
+	--df-heading-bg: linear-gradient(120deg, #a78bfa 0%, #e879f9 55%, #f472b6 100%);
+}
+
+:root[data-theme='depthfold'] {
+	--df-heading-bg: linear-gradient(120deg, #0d9488 0%, #7c3aed 55%, #db2777 100%);
+}
+
+.dark[data-theme='depthfold'] {
+	--df-heading-bg: linear-gradient(120deg, #5eead4 0%, #86efac 28%, #d8b4fe 62%, #fda4af 100%);
+}

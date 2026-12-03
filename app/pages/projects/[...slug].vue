@@ -1,37 +1,49 @@
 <script setup lang="ts">
-import { withoutTrailingSlash } from 'ufo'
+const route = useRoute();
+const { locale } = useI18n();
 
-const route = useRoute()
-const { locale } = useI18n()
+const slug = computed(() => {
+	const param = route.params.slug;
+	return Array.isArray(param) ? param.join("/") : (param ?? "");
+});
 
-// Content paths have no trailing slash, but your site config uses trailingSlash: true
-const path = computed(() => withoutTrailingSlash(route.path))
+const { data: project } = await useAsyncData(
+	() => `project-${locale.value}-${slug.value}`,
+	async () => {
+		const all = await queryCollection("content").all();
+		const exact = `/${locale.value}/projects/${slug.value}`;
+		return (
+			all.find((p) => p.path === exact) ??
+			all.find((p) => p.path?.endsWith(`/projects/${slug.value}`))
+		);
+	},
+	{ watch: [slug, locale] },
+);
 
-const { data: page } = await useAsyncData(
-	() => `project-${locale.value}-${path.value}`,
-	() =>
-		queryCollection(`projects_${locale.value}` as 'projects_en')
-			.path(path.value)
-			.first(),
-	{ watch: [path] },
-)
-
-if (!page.value) {
-	throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
+if (!project.value) {
+	throw createError({
+		statusCode: 404,
+		statusMessage: "Project not found",
+		fatal: true,
+	});
 }
 
 useSeoMeta({
-	title: () => page.value?.title,
-	description: () => page.value?.description,
-})
+	title: () => project.value?.title,
+	description: () => project.value?.description,
+});
 </script>
 
 <template>
 	<main class="mx-auto max-w-3xl px-6 py-24">
-		<h1 class="text-5xl font-bold">{{ page?.title }}</h1>
-		<p class="mt-4 text-xl text-muted-foreground">{{ page?.description }}</p>
+		<RevealOnScroll>
+		<h1 class="df-gradient-text text-5xl font-extrabold">{{ project?.title }}</h1>
+		<p class="mt-4 text-xl text-muted-foreground">
+			{{ project?.description }}
+		</p>
 		<article class="prose mt-12 max-w-none dark:prose-invert">
-			<ContentRenderer v-if="page" :value="page" />
+			<ContentRenderer v-if="project" :value="project" />
 		</article>
+		</RevealOnScroll>
 	</main>
 </template>

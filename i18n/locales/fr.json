@@ -1,0 +1,154 @@
+{
+	"nav": {
+		"home": "Accueil",
+		"about": "À propos",
+		"skills": "Compétences",
+		"projects": "Projets",
+		"blog": "Blog",
+		"contact": "Contact"
+	},
+	"hero": {
+		"greeting": "Bonjour, je suis",
+		"role": "Développeur web & designer UI/UX",
+		"cta": "Me contacter"
+	},
+	"header": {
+		"downloadCv": "Télécharger le CV",
+		"colorTheme": "Thème de couleur",
+		"language": "Langue",
+		"navigation": "Navigation principale",
+		"openMenu": "Ouvrir le menu",
+		"closeMenu": "Fermer le menu"
+	},
+	"themes": {
+		"default": "Par défaut",
+		"depthfold": "Néon",
+		"ocean": "Océan",
+		"forest": "Forêt",
+		"sunset": "Coucher de soleil",
+		"violet": "Violet"
+	},
+	"blog": {
+		"empty": "Aucun article pour le moment."
+	},
+	"contact": {
+		"description": "Un projet en tête ? Parlons-en."
+	},
+	"skills": {
+		"subtitle": "Les outils et technologies que j'utilise au quotidien — et ce que j'explore actuellement.",
+		"learning": "En cours d'exploration"
+	},
+	"home": {
+		"whoami": {
+			"title": "Qui suis-je ?",
+			"intro": "Je suis Islam — développeur web et designer UI/UX freelance. Je transforme les idées en sites rapides, épurés et accessibles avec Vue et Nuxt."
+		},
+		"resume": {
+			"title": "CV & Résumé",
+			"description": "Un aperçu de mon expérience, de mes projets et des outils que j'utilise.",
+			"download": "Télécharger le CV",
+			"viewProjects": "Voir les projets"
+		},
+		"why": {
+			"title": "Pourquoi moi ?",
+			"items": [
+				{
+					"icon": "lucide:layers",
+					"title": "Stack moderne et propre",
+					"description": "Vue 3, Nuxt & TypeScript — des bases de code maintenables et évolutives, conçues pour durer."
+				},
+				{
+					"icon": "lucide:pen-tool",
+					"title": "UI/UX pensée design",
+					"description": "Des interfaces d'abord conçues dans Figma, puis développées au pixel près. Chaque détail est intentionnel."
+				},
+				{
+					"icon": "lucide:zap",
+					"title": "Livraison rapide et fiable",
+					"description": "Des délais fixes, des points hebdomadaires et des révisions structurées — vous savez toujours où en est votre projet."
+				}
+			]
+		},
+		"services": {
+			"title": "Services",
+			"subtitle": "Ce que je peux faire pour vous — du premier croquis à la production."
+		},
+		"skills": {
+			"title": "Compétences & technologies",
+			"subtitle": "Les outils et technologies que j'utilise au quotidien."
+		},
+		"work": {
+			"title": "Travaillons ensemble",
+			"description": "Un projet en tête ? J'aimerais en savoir plus — construisons quelque chose de grand.",
+			"cta": "Démarrer un projet"
+		},
+		"about": {
+			"title": "À propos de moi",
+			"bio": "J'ai commencé à développer pour le web parce que j'aimais créer des choses que les gens utilisent vraiment. Aujourd'hui, j'aide les startups et les petites entreprises à livrer des produits beaux et performants — des landing pages aux plateformes complètes.",
+			"timelineTitle": "Parcours"
+		},
+		"overview": {
+			"title": "Aperçu rapide",
+			"stats": [
+				{
+					"value": "3+",
+					"label": "Années d'expérience"
+				},
+				{
+					"value": "15+",
+					"label": "Projets livrés"
+				},
+				{
+					"value": "8+",
+					"label": "Clients satisfaits"
+				},
+				{
+					"value": "20+",
+					"label": "Technologies"
+				}
+			]
+		},
+		"recent": {
+			"title": "Travaux récents",
+			"subtitle": "Quelques projets dont je suis fier.",
+			"viewAll": "Voir tous les projets"
+		},
+		"faq": {
+			"title": "FAQ",
+			"subtitle": "Les réponses rapides aux questions que les clients posent avant de vous embaucher.",
+			"items": [
+				{
+					"q": "Combien de temps dure un projet ?",
+					"a": "La plupart des projets prennent de 2 à 6 semaines selon le périmètre. Après notre premier échange, je vous envoie un planning clair avec des jalons."
+				},
+				{
+					"q": "Combien de révisions sont incluses ?",
+					"a": "Chaque projet inclut deux cycles de révision structurés. Les petits ajustements en dehors sont généralement rapides — je ne crois pas aux allers-retours interminables."
+				},
+				{
+					"q": "Comment se passe le paiement ?",
+					"a": "50 % à l'avance pour réserver votre place dans mon planning, et 50 % à la livraison. Pour les projets longs, le paiement peut être étalé par jalons."
+				},
+				{
+					"q": "Quels outils et quelle stack utilisez-vous ?",
+					"a": "Vue 3, Nuxt, TypeScript et Tailwind côté front ; Node.js et des API modernes côté back. Le design se fait dans Figma et tout est versionné avec Git."
+				},
+				{
+					"q": "Proposez-vous un support après le lancement ?",
+					"a": "Oui. Chaque projet bénéficie d'une période de correction de bugs de 30 jours, et je propose des forfaits de maintenance pour les mises à jour et petites améliorations."
+				}
+			]
+		}
+	},
+	"footer": {
+		"tagline": "Développeur web freelance & designer UI/UX.",
+		"quickLinks": "Liens rapides",
+		"ctaTitle": "Un projet en tête ?",
+		"ctaButton": "Discutons",
+		"rights": "Tous droits réservés."
+	},
+	"nuxtSiteConfig": {
+		"name": "Islam Ahmed",
+		"description": "Développeur web et designer UI/UX freelance. Je crée des sites rapides et épurés avec Vue et Nuxt."
+	}
+}

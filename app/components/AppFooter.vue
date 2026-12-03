@@ -1,89 +1,126 @@
 <script setup lang="ts">
+const { t } = useI18n();
+const localePath = useLocalePath();
+const siteConfig = useSiteConfig();
+
 const year = new Date().getFullYear();
 
-const links = [
-	{ label: "Home", to: "/" },
-	{ label: "About", to: "/about" },
-	{ label: "Projects", to: "/projects" },
-	{ label: "Contact", to: "/contact" },
-];
+const navItems = computed(() => [
+	{ label: t("nav.home"), to: "/" },
+	{ label: t("nav.about"), to: "/about" },
+	{ label: t("nav.skills"), to: "/skills" },
+	{ label: t("nav.projects"), to: "/projects" },
+	{ label: t("nav.blog"), to: "/blog" },
+	{ label: t("nav.contact"), to: "/contact" },
+]);
+
+const initials = computed(() => {
+	const parts = siteConfig.name?.trim().split(/\s+/) ?? [];
+	return (
+		parts
+			.slice(0, 2)
+			.map((p) => p[0])
+			.join("")
+			.toUpperCase() || "•"
+	);
+});
 </script>
 
 <template>
-	<footer class="site-footer">
-		<div class="footer-content">
-			<NuxtLink class="brand" to="/" aria-label="Go to homepage">
-				Portfolio<span aria-hidden="true">.</span>
-			</NuxtLink>
+	<footer class="border-t border-border bg-muted/40">
+		<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+			<div
+				class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]"
+			>
+				<div>
+					<NuxtLink
+						:to="localePath('/')"
+						class="flex items-center gap-3"
+					>
+						<div
+							class="grid size-10 place-items-center rounded-full bg-primary/15 text-sm font-bold text-primary ring-2 ring-primary/30"
+							aria-hidden="true"
+						>
+							{{ initials }}
+						</div>
+						<div class="leading-tight">
+							<p class="text-sm font-semibold text-foreground">
+								{{ siteConfig.name }}
+							</p>
+							<p class="text-xs text-muted-foreground">
+								{{ t("hero.role") }}
+							</p>
+						</div>
+					</NuxtLink>
+					<p class="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+						{{ t("footer.tagline") }}
+					</p>
+				</div>
 
-			<nav aria-label="Footer navigation">
-				<NuxtLink v-for="link in links" :key="link.to" :to="link.to">
-					{{ link.label }}
+				<nav :aria-label="t('footer.quickLinks')">
+					<h2
+						class="text-xs font-semibold tracking-wide text-foreground uppercase"
+					>
+						{{ t("footer.quickLinks") }}
+					</h2>
+					<ul class="mt-4 space-y-2.5">
+						<li v-for="item in navItems" :key="item.to">
+							<NuxtLink
+								:to="localePath(item.to)"
+								class="text-sm text-muted-foreground transition-colors hover:text-primary"
+							>
+								{{ item.label }}
+							</NuxtLink>
+						</li>
+					</ul>
+				</nav>
+
+				<div>
+					<h2
+						class="text-xs font-semibold tracking-wide text-foreground uppercase"
+					>
+						{{ siteConfig.name }}
+					</h2>
+					<ul class="mt-4 space-y-2.5 text-sm text-muted-foreground">
+						<li>{{ t("hero.role") }}</li>
+						<li>{{ siteConfig.url?.replace(/^https?:\/\//, "") }}</li>
+					</ul>
+				</div>
+
+				<div
+					class="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5"
+				>
+					<p class="text-sm font-medium text-foreground">
+						{{ t("footer.ctaTitle") }}
+					</p>
+					<NuxtLink
+						:to="localePath('/contact')"
+						class="inline-flex h-9 w-fit items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+					>
+						{{ t("footer.ctaButton") }}
+						<Icon
+							name="lucide:arrow-right"
+							class="size-4 rtl:-scale-x-100"
+						/>
+					</NuxtLink>
+				</div>
+			</div>
+
+			<div
+				class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 sm:flex-row"
+			>
+				<p class="text-xs text-muted-foreground">
+					© {{ year }} {{ siteConfig.name }}.
+					{{ t("footer.rights") }}
+				</p>
+				<NuxtLink
+					:to="localePath('/')"
+					class="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-primary"
+				>
+					{{ t("nav.home") }}
+					<Icon name="lucide:arrow-up" class="size-3.5" />
 				</NuxtLink>
-			</nav>
-
-			<p class="copyright">
-				© {{ year }} Portfolio. All rights reserved.
-			</p>
+			</div>
 		</div>
 	</footer>
 </template>
-
-<style scoped>
-.site-footer {
-	border-top: 1px solid #e5e7eb;
-	padding: 2rem 1.5rem;
-	color: #6b7280;
-}
-
-.footer-content {
-	max-width: 72rem;
-	margin: 0 auto;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1.5rem;
-}
-
-.brand {
-	color: #111827;
-	font-size: 1.125rem;
-	font-weight: 700;
-	text-decoration: none;
-}
-
-.brand span {
-	color: #6366f1;
-}
-
-nav {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 1.25rem;
-}
-
-nav a {
-	color: inherit;
-	font-size: 0.875rem;
-	text-decoration: none;
-	transition: color 150ms ease;
-}
-
-nav a:hover,
-nav a:focus-visible {
-	color: #4f46e5;
-}
-
-.copyright {
-	margin: 0;
-	font-size: 0.8125rem;
-}
-
-@media (max-width: 640px) {
-	.footer-content {
-		flex-direction: column;
-		text-align: center;
-	}
-}
-</style>

@@ -1,0 +1,8 @@
+title:
+  en: Web Development
+  ar: تطوير الويب
+description:
+  en: Fast, scalable websites and web apps built with modern tooling — from landing pages to full platforms.
+  ar: مواقع وتطبيقات ويب سريعة وقابلة للتوسع بأحدث التقنيات — من صفحات الهبوط إلى المنصات الكاملة.
+order: 1
+tags: [Vue & Nuxt, TypeScript, Performance, SEO]

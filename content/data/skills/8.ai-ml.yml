@@ -1,0 +1,12 @@
+title:
+  en: AI & Integrations
+  ar: الذكاء الاصطناعي والتكاملات
+order: 8
+items:
+  - { name: LLM APIs, icon: "material-symbols:smart-toy", level: 78 }
+  - { name: RAG pipelines, icon: "material-symbols:database-search", level: 62, learning: true }
+  - { name: Vector databases, icon: "material-symbols:database", level: 60 }
+  - { name: Prompt engineering, icon: "material-symbols:edit-note", level: 80 }
+  - { name: LangChain, icon: "simple-icons:langchain", level: 40, learning: true }
+  - { name: Stripe, icon: "simple-icons:stripe", level: 82 }
+  - { name: OAuth 2.0, icon: "simple-icons:oauth", level: 85 }
