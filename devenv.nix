@@ -12,10 +12,7 @@
 
   # https://devenv.sh/packages/
   packages = with pkgs; [
-    git
     pnpm
-    # atuin
-    # bat
     sqlite
     pkgs.gnumake
     pkgs.gcc
@@ -34,9 +31,9 @@
 
   # https://devenv.sh/basics/
   enterShell = ''
-    git --version # Use packages
-    echo "hello Dev"
-  '';
+    		git --version # Use packages
+    		echo "hello Dev"
+    	'';
 
   # See full reference at https://devenv.sh/reference/options/
 }
