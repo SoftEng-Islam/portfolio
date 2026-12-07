@@ -107,6 +107,14 @@ export default defineNuxtConfig({
 				path: "~/components/home",
 				prefix: "",
 			},
+			{
+				path: "~/components/about",
+				prefix: "",
+			},
+			{
+				path: "~/components/skills",
+				prefix: "",
+			},
 		],
 	},
 	shadcn: {

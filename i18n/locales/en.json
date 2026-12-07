@@ -140,6 +140,83 @@
 			]
 		}
 	},
+	"about": {
+		"seo": {
+			"title": "About — Islam Ahmed",
+			"description": "Software developer, 8+ years. Vue/Nuxt, shell scripting, NixOS. Based in Cairo, freelancing worldwide."
+		},
+		"header": {
+			"eyebrow": "About",
+			"h1": "Islam Ahmed",
+			"tagline": "I build software, automate things, and document the process."
+		},
+		"facts": {
+			"title": "Quick facts",
+			"locationLabel": "Location",
+			"location": "Greater Cairo, Egypt",
+			"experienceLabel": "Experience",
+			"experience": "8+ years",
+			"focusLabel": "Focus",
+			"focus": "Vue / Nuxt / NixOS",
+			"languagesLabel": "Languages",
+			"languages": "Arabic (native) · English (fluent)",
+			"availabilityLabel": "Availability",
+			"availability": "Available for new projects"
+		},
+		"story": {
+			"heading": "How I got here",
+			"p1": "I started on Linux because I wanted to understand the machine rather than just use it. That curiosity turned into shell scripts, then into web projects, and eventually into a freelance practice that now spans client work, open-source tooling, and content. Eight years in, the work is still driven by the same question: what is the cleanest way to solve this?",
+			"p2": "Most of my day sits at the intersection of Vue/Nuxt and system automation. On the web side I build fast, accessible sites and platforms — usually for startups or independent developers who want something that holds up after handover. Outside the browser I run a fully reproducible NixOS setup and write about it, because I think the best documentation comes from people still close enough to the problem to remember what confused them."
+		},
+		"timeline": {
+			"heading": "Milestones",
+			"items": [
+				{
+					"year": "2026",
+					"title": "Built this portfolio and OpenQuery",
+					"detail": "Designed in Figma, built with Nuxt 4, Tailwind CSS, and shadcn-vue. OpenQuery became my main publishing platform."
+				},
+				{
+					"year": "2024",
+					"title": "Published nixxin",
+					"detail": "A flake-based NixOS configuration that makes a full Hyprland desktop reproducible from a single command."
+				},
+				{
+					"year": "TODO",
+					"title": "TODO: earlier milestone",
+					"detail": "TODO"
+				},
+				{
+					"year": "2017",
+					"title": "Started freelancing full-time",
+					"detail": "Left employment to work independently on web projects. Vue 2 at the time."
+				}
+			]
+		},
+		"principles": {
+			"heading": "How I think about work",
+			"items": [
+				"Understand the problem before writing code. Most bugs are misunderstood requirements.",
+				"Maintainability is a feature. Code only the original author can read is a liability.",
+				"Ship small, ship often. A working thing in front of a real user beats a perfect thing in a branch.",
+				"Communication is part of the job. Silent progress is not progress from the client's side.",
+				"Reproducibility matters. If I cannot set up my own environment from scratch in one command, something is wrong."
+			]
+		},
+		"now": {
+			"heading": "What I am focused on right now",
+			"items": [
+				"Nuxt 4 and the new Content v3 APIs — this site is the testbed.",
+				"NixOS module patterns and flake composition — documented in nixxin.",
+				"Writing more: shorter, more technical posts on OpenQuery.",
+				"TODO: add one more current focus item."
+			]
+		},
+		"cta": {
+			"text": "Have a project or want to talk about something you are building?",
+			"link": "Let's talk"
+		}
+	},
 	"footer": {
 		"tagline": "Freelance web developer & UI/UX designer.",
 		"quickLinks": "Quick links",
@@ -150,5 +227,51 @@
 	"nuxtSiteConfig": {
 		"name": "Islam Ahmed",
 		"description": "Freelance web developer and UI/UX designer. I build fast, clean websites with Vue and Nuxt."
+	},
+	"skillsPage": {
+		"seo": {
+			"title": "Skills — Islam Ahmed",
+			"description": "Vue 3, Nuxt, TypeScript, NixOS, shell scripting and more. 8+ years of real-world experience across frontend, backend, DevOps and systems."
+		},
+		"header": {
+			"eyebrow": "Skills",
+			"h1": "What I can actually do",
+			"tagline": "Real tools, real experience — no frameworks listed just for the CV."
+		},
+		"filter": {
+			"all": "All",
+			"frontend": "Frontend",
+			"data": "Data & APIs",
+			"design": "Design",
+			"tools": "Tools",
+			"backend": "Backend",
+			"devops": "DevOps",
+			"testing": "Testing",
+			"ai": "AI & Integrations"
+		},
+		"levels": {
+			"expert": "Expert",
+			"advanced": "Advanced",
+			"proficient": "Proficient",
+			"learning": "Learning"
+		},
+		"core": {
+			"heading": "Core stack"
+		},
+		"learning": {
+			"heading": "Currently exploring"
+		},
+		"tools": {
+			"heading": "Tools I use every day"
+		},
+		"usage": {
+			"heading": "Where these skills show up",
+			"description": "Every category connects to real shipped work.",
+			"linkLabel": "See projects"
+		},
+		"cta": {
+			"text": "Need this stack on your project?",
+			"link": "Get in touch"
+		}
 	}
 }
