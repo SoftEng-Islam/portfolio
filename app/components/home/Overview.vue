@@ -7,25 +7,37 @@ const stats = computed(
 </script>
 
 <template>
-	<section class="border-t border-border/60 px-6 py-16">
+	<section class="home-overview-section border-t border-border/60 px-6 py-16">
 		<div class="mx-auto max-w-5xl">
-			<h2 class="text-2xl font-bold tracking-tight">
-				{{ t("home.overview.title") }}
-			</h2>
-			<div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+			<header class="home-overview-heading">
+				<p class="home-overview-heading__eyebrow">08 / 10</p>
+				<h2>{{ t("home.overview.title") }}</h2>
+			</header>
+			<div class="home-overview-grid">
 				<RevealOnScroll
 					v-for="(stat, i) in stats"
 					:key="i"
-					class="h-full"
+					class="home-stat-reveal"
+					:style="{ '--stat-order': i }"
 				>
-				<div
-					class="h-full rounded-2xl border bg-card p-6 text-center"
-				>
-					<p class="text-4xl font-bold text-primary">{{ rt(stat.value) }}</p>
-					<p class="mt-2 text-sm text-muted-foreground">
-						{{ rt(stat.label) }}
-					</p>
-				</div>
+					<article
+						class="home-stat-card"
+						:class="`home-stat-card--${i % 4}`"
+					>
+						<span class="home-stat-card__index" aria-hidden="true">
+							{{ String(i + 1).padStart(2, "0") }}
+						</span>
+						<p class="home-stat-card__value">
+							{{ rt(stat.value) }}
+						</p>
+						<p class="home-stat-card__label">
+							{{ rt(stat.label) }}
+						</p>
+						<span
+							class="home-stat-card__spark"
+							aria-hidden="true"
+						></span>
+					</article>
 				</RevealOnScroll>
 			</div>
 		</div>

@@ -1,32 +1,40 @@
 <script setup lang="ts">
-import type { TiltTone } from "~/lib/tilt-tone";
-
 const { t, tm, rt } = useI18n();
 
-const tones: TiltTone[] = ["mint", "violet", "ocean", "solar", "prism"];
-
-const items = computed(() => tm("home.faq.items") as { q: string; a: string }[]);
+const items = computed(
+	() => tm("home.faq.items") as { q: string; a: string }[],
+);
 </script>
 
 <template>
-	<section class="border-t border-border/60 px-6 py-16">
+	<section class="home-faq-section border-t border-border/60 px-6 py-16">
 		<div class="mx-auto max-w-5xl">
-			<h2 class="text-2xl font-bold tracking-tight">
-				{{ t("home.faq.title") }}
-			</h2>
-			<p class="mt-2 text-muted-foreground">
-				{{ t("home.faq.subtitle") }}
-			</p>
-			<div class="mt-8 grid gap-6 sm:grid-cols-2">
+			<header class="home-faq-heading">
+				<p class="home-faq-heading__eyebrow">10 / 10</p>
+				<h2>{{ t("home.faq.title") }}</h2>
+				<p>{{ t("home.faq.subtitle") }}</p>
+			</header>
+			<div class="home-faq-list">
 				<RevealOnScroll
 					v-for="(item, i) in items"
 					:key="i"
-					class="h-full"
+					class="home-faq-reveal"
+					:style="{ '--faq-order': i }"
 				>
-					<TiltCard :tone="tones[i % tones.length]">
-						<h3 class="df-title">{{ rt(item.q) }}</h3>
-						<p class="df-text">{{ rt(item.a) }}</p>
-					</TiltCard>
+					<article class="home-faq-item">
+						<span class="home-faq-item__index" aria-hidden="true">
+							{{ String(i + 1).padStart(2, "0") }}
+						</span>
+						<div>
+							<h3>{{ rt(item.q) }}</h3>
+							<p>{{ rt(item.a) }}</p>
+						</div>
+						<Icon
+							name="lucide:message-circle-question"
+							class="home-faq-item__plus size-5"
+							aria-hidden="true"
+						/>
+					</article>
 				</RevealOnScroll>
 			</div>
 		</div>

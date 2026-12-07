@@ -17,7 +17,7 @@ export const portfolioColorThemes: PortfolioColorTheme[] = [
 
 export function usePortfolioTheme() {
 	return useCookie<PortfolioColorTheme>("portfolio-color-theme", {
-		default: () => "depthfold",
+		default: () => "default",
 		maxAge: 60 * 60 * 24 * 365,
 		sameSite: "lax",
 	});

@@ -10,47 +10,90 @@ const initials = computed(() => {
 </script>
 
 <template>
-	<section class="px-6 py-20">
-		<div class="mx-auto max-w-5xl">
+	<section class="home-hero px-6 py-20">
+		<div class="mx-auto max-w-7xl">
 			<RevealOnScroll>
-			<div
-				class="flex flex-col items-center gap-8 rounded-3xl border bg-card p-10 text-center shadow-sm sm:flex-row sm:text-start"
-			>
-				<div
-					class="grid size-28 shrink-0 place-items-center rounded-full bg-primary/15 text-3xl font-bold text-primary ring-4 ring-primary/20"
-					aria-hidden="true"
-				>
-					{{ initials }}
+				<div class="home-hero__grid">
+					<div class="home-hero__copy">
+						<p class="home-eyebrow">
+							<span class="home-status-dot" aria-hidden="true" />
+							{{ t("hero.greeting") }}
+						</p>
+						<h1>
+							<span class="home-hero__name">{{ siteConfig.name }}</span>
+							<span class="home-hero__role">{{ t("hero.role") }}</span>
+						</h1>
+						<p class="home-hero__intro">
+							{{ t("home.whoami.intro") }}
+						</p>
+						<div class="home-hero__actions">
+							<NuxtLink
+								:to="localePath('/projects')"
+								class="home-button home-button--primary"
+							>
+								{{ t("home.resume.viewProjects") }}
+								<Icon name="lucide:arrow-up-right" class="size-4" aria-hidden="true" />
+							</NuxtLink>
+							<NuxtLink
+								:to="localePath('/contact')"
+								class="home-button home-button--secondary"
+							>
+								{{ t("hero.cta") }}
+							</NuxtLink>
+						</div>
+						<ul class="home-hero__stack" :aria-label="t('about.facts.focusLabel')">
+							<li>Vue</li>
+							<li>Nuxt</li>
+							<li>TypeScript</li>
+							<li>Figma</li>
+						</ul>
+					</div>
+
+					<aside class="home-hero__visual" :aria-label="t('about.facts.title')">
+						<div class="home-hero__orbit home-hero__orbit--outer" aria-hidden="true" />
+						<div class="home-hero__orbit home-hero__orbit--inner" aria-hidden="true" />
+						<div class="home-profile-card">
+							<div class="home-profile-card__top">
+								<span class="home-profile-card__label">{{ t("about.facts.title") }}</span>
+								<span class="home-profile-card__status">
+									<span class="home-status-dot" aria-hidden="true" />
+									{{ t("about.facts.availability") }}
+								</span>
+							</div>
+							<div class="home-profile-card__identity">
+								<div class="home-profile-card__avatar" aria-hidden="true">
+									{{ initials }}
+								</div>
+								<div>
+									<p class="home-profile-card__name">{{ siteConfig.name }}</p>
+									<p class="home-profile-card__role">{{ t("hero.role") }}</p>
+								</div>
+							</div>
+							<dl class="home-profile-card__facts">
+								<div>
+									<dt>{{ t("about.facts.locationLabel") }}</dt>
+									<dd>{{ t("about.facts.location") }}</dd>
+								</div>
+								<div>
+									<dt>{{ t("about.facts.experienceLabel") }}</dt>
+									<dd>{{ t("about.facts.experience") }}</dd>
+								</div>
+								<div>
+									<dt>{{ t("about.facts.focusLabel") }}</dt>
+									<dd>{{ t("about.facts.focus") }}</dd>
+								</div>
+							</dl>
+							<div class="home-profile-card__footer">
+								<Icon
+									name="lucide:sparkles"
+									class="home-profile-card__spark size-4"
+									aria-hidden="true"
+								/>
+								<span>{{ t("home.whoami.title") }}</span>
+							</div>
+						</div>
+					</aside>
 				</div>
-				<div class="min-w-0 flex-1">
-					<p class="text-sm font-medium text-primary">
-						{{ t("hero.greeting") }}
-					</p>
-					<h1 class="df-gradient-text mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
-						{{ siteConfig.name }}
-					</h1>
-					<p class="mt-1 text-lg text-muted-foreground">
-						{{ t("hero.role") }}
-					</p>
-					<p class="mt-4 max-w-xl text-muted-foreground">
-						{{ t("home.whoami.intro") }}
-					</p>
-				</div>
-				<div class="flex shrink-0 flex-col gap-3 sm:items-end">
-					<NuxtLink
-						:to="localePath('/projects')"
-						class="inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-					>
-						{{ t("home.resume.viewProjects") }}
-					</NuxtLink>
-					<NuxtLink
-						:to="localePath('/contact')"
-						class="inline-flex h-11 items-center justify-center rounded-full border border-border px-6 text-sm font-medium transition-colors hover:bg-accent"
-					>
-						{{ t("hero.cta") }}
-					</NuxtLink>
-				</div>
-			</div>
 			</RevealOnScroll>
 		</div>
 	</section>

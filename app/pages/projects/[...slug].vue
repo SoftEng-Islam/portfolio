@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ProjectDesignPreview from "~/components/projects/ProjectDesignPreview.vue";
+
 const route = useRoute();
 const { locale } = useI18n();
 
@@ -14,6 +16,7 @@ const { data: project } = await useAsyncData(
 		const exact = `/${locale.value}/projects/${slug.value}`;
 		return (
 			all.find((p) => p.path === exact) ??
+			all.find((p) => p.path === `/en/projects/${slug.value}`) ??
 			all.find((p) => p.path?.endsWith(`/projects/${slug.value}`))
 		);
 	},
@@ -37,13 +40,16 @@ useSeoMeta({
 <template>
 	<main class="mx-auto max-w-3xl px-6 py-24">
 		<RevealOnScroll>
-		<h1 class="df-gradient-text text-5xl font-extrabold">{{ project?.title }}</h1>
-		<p class="mt-4 text-xl text-muted-foreground">
-			{{ project?.description }}
-		</p>
-		<article class="prose mt-12 max-w-none dark:prose-invert">
-			<ContentRenderer v-if="project" :value="project" />
-		</article>
+			<h1 class="df-gradient-text text-5xl font-extrabold">
+				{{ project?.title }}
+			</h1>
+			<p class="mt-4 text-xl text-muted-foreground">
+				{{ project?.description }}
+			</p>
+			<ProjectDesignPreview :slug="slug" />
+			<article class="prose mt-12 max-w-none dark:prose-invert">
+				<ContentRenderer v-if="project" :value="project" />
+			</article>
 		</RevealOnScroll>
 	</main>
 </template>

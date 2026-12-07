@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import type { TiltTone } from "~/lib/tilt-tone";
-
 const { t, locale } = useI18n();
-
-const tones: TiltTone[] = ["mint", "violet"];
 
 const { data: groups } = await useAsyncData(
 	"home-skills",
@@ -30,32 +26,54 @@ const { data: groups } = await useAsyncData(
 </script>
 
 <template>
-	<section class="border-t border-border/60 px-6 py-16">
+	<section class="home-skills-section border-t border-border/60 px-6 py-16">
 		<div class="mx-auto max-w-5xl">
-			<h2 class="text-2xl font-bold tracking-tight">
-				{{ t("home.skills.title") }}
-			</h2>
-			<p class="mt-2 text-muted-foreground">
-				{{ t("home.skills.subtitle") }}
-			</p>
-			<div class="mt-8 grid gap-6 sm:grid-cols-2">
+			<header class="home-skills-heading">
+				<div>
+					<p class="home-skills-heading__eyebrow">04 / 10</p>
+					<h2>{{ t("home.skills.title") }}</h2>
+				</div>
+				<p>{{ t("home.skills.subtitle") }}</p>
+			</header>
+			<div class="home-skills-grid">
 				<RevealOnScroll
 					v-for="(group, i) in groups"
 					:key="group.key"
-					class="h-full"
+					class="home-skill-reveal"
+					:style="{ '--reveal-order': i }"
 				>
-					<TiltCard :tone="tones[i % tones.length]">
-						<h3 class="df-title">{{ group.title }}</h3>
-						<ul class="df-tags">
+					<article
+						class="home-skill-group"
+						:class="`home-skill-group--${i % 4}`"
+					>
+						<div class="home-skill-group__heading">
+							<span class="home-skill-group__index">
+								{{ String(i + 1).padStart(2, "0") }}
+							</span>
+							<h3>{{ group.title }}</h3>
+							<Icon
+								name="lucide:arrow-up-right"
+								class="home-skill-group__arrow size-4"
+								aria-hidden="true"
+							/>
+						</div>
+						<ul class="home-skill-pills">
 							<li
-								v-for="item in group.items"
+								v-for="(item, itemIndex) in group.items"
 								:key="item.name"
-								class="df-tag"
+								class="home-skill-pill"
+								:style="{ '--pill-order': itemIndex }"
 							>
+								<Icon
+									v-if="item.icon"
+									:name="item.icon"
+									class="size-3.5"
+									aria-hidden="true"
+								/>
 								{{ item.name }}
 							</li>
 						</ul>
-					</TiltCard>
+					</article>
 				</RevealOnScroll>
 			</div>
 		</div>

@@ -5,6 +5,8 @@
 		"skills": "Compétences",
 		"projects": "Projets",
 		"blog": "Blog",
+		"resume": "CV",
+		"support": "Me soutenir",
 		"contact": "Contact"
 	},
 	"hero": {
@@ -13,7 +15,7 @@
 		"cta": "Me contacter"
 	},
 	"header": {
-		"downloadCv": "Télécharger le CV",
+		"viewResume": "Voir le CV",
 		"colorTheme": "Thème de couleur",
 		"language": "Langue",
 		"navigation": "Navigation principale",
@@ -31,8 +33,141 @@
 	"blog": {
 		"empty": "Aucun article pour le moment."
 	},
+	"projects": {
+		"inventory": "PROJETS · {count}",
+		"description": "Un catalogue sélectionné de projets logiciels et de produits numériques. Découvrez les réalisations, recherchez les technologies et revenez voir les prochaines nouveautés.",
+		"browse": "Parcourir le catalogue",
+		"all": "Tout afficher",
+		"projectsOnly": "Projets",
+		"digital": "Produits numériques",
+		"comingSoon": "Les téléchargements et ressources numériques seront ajoutés ici plus tard.",
+		"catalog": "Catalogue de projets",
+		"searchLabel": "Rechercher des projets",
+		"searchPlaceholder": "Rechercher des projets, technologies, outils...",
+		"clearSearch": "Effacer la recherche",
+		"viewOptions": "Affichage du catalogue",
+		"gridView": "Vue en cartes",
+		"listView": "Vue en liste",
+		"resultCount": "{count} résultats",
+		"projectType": "Projet",
+		"statusInProgress": "En cours",
+		"statusConcept": "Concept fictif",
+		"scopeSmall": "Petit périmètre",
+		"scopeMedium": "Périmètre moyen",
+		"previewLabel": "Aperçu du design responsive",
+		"previewNotice": "Concept UI fictif à titre illustratif. Les données et commandes sont visuelles, pas fonctionnelles.",
+		"previewAccessibleLabel": "Concept d’interface visuelle pour {name}",
+		"technologies": "Technologies utilisées",
+		"viewProject": "Voir le projet",
+		"visitSite": "Visiter le site",
+		"noDigitalProducts": "Aucun produit numérique n'est encore proposé. Revenez plus tard.",
+		"noSearchResults": "Aucun projet ne correspond à votre recherche. Essayez un autre mot-clé."
+	},
 	"contact": {
-		"description": "Un projet en tête ? Parlons-en."
+		"seoTitle": "Parlons de votre projet",
+		"eyebrow": "PARLONS DE VOTRE PROJET",
+		"title": "Donnons vie à votre prochaine idée.",
+		"description": "D'un site web ciblé à une interface produit complète, expliquez-moi ce que vous préparez et je vous aiderai à trouver la suite la plus adaptée.",
+		"optionsTitle": "Coordonnées et prochaines étapes",
+		"emailTitle": "Commençons par un message",
+		"emailDescription": "Parlez-moi de ce que vous souhaitez créer, de vos besoins ou des questions encore ouvertes.",
+		"emailCta": "M'envoyer un e-mail",
+		"channelsTitle": "Vous préférez un autre canal ?",
+		"channelsDescription": "Choisissez le moyen de contact qui vous convient.",
+		"channels": {
+			"whatsapp": "WhatsApp",
+			"linkedin": "LinkedIn",
+			"github": "GitHub"
+		},
+		"brief": {
+			"title": "Un premier message utile",
+			"description": "Pas besoin d'un brief parfait. Si possible, indiquez-moi :",
+			"idea": "Ce que vous aimeriez créer",
+			"audience": "À qui cela s'adresse et ce que le projet doit accomplir",
+			"details": "Des exemples, une échéance ou des contraintes"
+		},
+		"process": {
+			"title": "La suite des échanges",
+			"stepOneTitle": "Je prends connaissance de votre message",
+			"stepOneDescription": "J'examine vos objectifs et les références partagées.",
+			"stepTwoTitle": "Nous précisons le périmètre",
+			"stepTwoDescription": "Nous échangeons sur les besoins et ce qui est réaliste.",
+			"stepThreeTitle": "Nous définissons la prochaine étape",
+			"stepThreeDescription": "Si le projet correspond, nous décidons ensemble de la suite."
+		},
+		"closingNote": "Votre idée est encore en cours de réflexion ? C'est aussi un bon point de départ."
+	},
+	"resume": {
+		"seoTitle": "CV — Islam Ahmed",
+		"eyebrow": "PROFIL · EXPÉRIENCE · PROJETS",
+		"title": "CV et parcours",
+		"description": "Un aperçu clair de mon expérience, de projets sélectionnés et de mes compétences clés. Choisissez un thème, puis imprimez ou téléchargez une version modifiable.",
+		"documentLabel": "Curriculum vitæ",
+		"appearance": "Thème de l'aperçu et des exports",
+		"light": "Clair",
+		"dark": "Sombre",
+		"themeHint": "Le thème choisi s'applique à l'impression, au PDF et au DOCX.",
+		"printPdf": "Imprimer / Enregistrer en PDF",
+		"downloadDocx": "Télécharger le DOCX",
+		"downloadTxt": "Télécharger le TXT",
+		"preparingDocx": "Préparation du DOCX...",
+		"exportError": "Impossible de créer le fichier DOCX. Veuillez réessayer.",
+		"photoAlt": "Portrait d'Islam Ahmed",
+		"sections": {
+			"summary": "Profil professionnel",
+			"experience": "Expérience",
+			"projects": "Projets sélectionnés",
+			"skills": "Compétences clés",
+			"languages": "Langues",
+			"links": "Liens professionnels",
+			"education": "Formation",
+			"certifications": "Certifications"
+		},
+		"skillGroups": {
+			"frontend": "Frontend",
+			"backend": "Backend et données",
+			"design": "Design et qualité",
+			"systems": "Systèmes et outils"
+		},
+		"visitProject": "Voir le projet",
+		"technologies": "Technologies"
+	},
+	"support": {
+		"eyebrow": "POUR QUE LE TRAVAIL CONTINUE",
+		"homeTitle": "Soutenir mon travail",
+		"title": "Aidez-moi à continuer à créer et partager",
+		"description": "Si mon travail, mes projets open source ou mes ressources vous ont aidé, votre soutien m'aide à continuer à créer, à maintenir des outils gratuits et à partager mes apprentissages. Toute contribution est facultative et appréciée.",
+		"notActive": "Pas encore activé",
+		"setupHint": "Cette option sera disponible une fois son lien de paiement sécurisé configuré.",
+		"secureRedirect": "Continuez sur la page de paiement sécurisée.",
+		"continue": "Continuer vers le paiement",
+		"privacyNote": "Les paiements sont gérés par le service lié. Ce site ne demande ni ne stocke votre numéro de carte ou mot de passe bancaire.",
+		"methods": {
+			"instapay": {
+				"title": "Soutenir avec InstaPay",
+				"description": "Envoyez une contribution facultative via un lien de paiement InstaPay."
+			},
+			"card": {
+				"title": "Soutenir avec une carte CIB",
+				"description": "Utilisez un lien de paiement hébergé et sécurisé acceptant votre carte de débit CIB."
+			},
+			"buyMeACoffee": {
+				"title": "Buy Me a Coffee",
+				"description": "Offrez-moi un café via ma page créateur."
+			},
+			"koFi": {
+				"title": "Ko-fi",
+				"description": "Envoyez un don ponctuel ou choisissez un abonnement récurrent."
+			},
+			"githubSponsors": {
+				"title": "GitHub Sponsors",
+				"description": "Soutenez directement mes projets open source sur GitHub."
+			},
+			"patreon": {
+				"title": "Patreon",
+				"description": "Rejoignez mon espace membre pour un soutien et des nouvelles réguliers."
+			}
+		}
 	},
 	"skills": {
 		"subtitle": "Les outils et technologies que j'utilise au quotidien — et ce que j'explore actuellement.",
@@ -46,7 +181,7 @@
 		"resume": {
 			"title": "CV & Résumé",
 			"description": "Un aperçu de mon expérience, de mes projets et des outils que j'utilise.",
-			"download": "Télécharger le CV",
+			"viewResume": "Voir le CV complet",
 			"viewProjects": "Voir les projets"
 		},
 		"why": {
@@ -138,6 +273,10 @@
 					"a": "Oui. Chaque projet bénéficie d'une période de correction de bugs de 30 jours, et je propose des forfaits de maintenance pour les mises à jour et petites améliorations."
 				}
 			]
+		},
+		"email": {
+			"title": "Envoyez-moi un e-mail",
+			"description": "Un projet, une question ou une idée ? Écrivez-moi directement, je serai ravi d'échanger avec vous."
 		}
 	},
 	"about": {
@@ -219,6 +358,7 @@
 	},
 	"footer": {
 		"tagline": "Développeur web freelance & designer UI/UX.",
+		"socialLinks": "Me suivre",
 		"quickLinks": "Liens rapides",
 		"ctaTitle": "Un projet en tête ?",
 		"ctaButton": "Discutons",

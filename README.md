@@ -16,7 +16,7 @@ and easy to theme.
 - [ ] CV page with PDF and other format downloads
 - [ ] Contact form that emails me (spam-protected)
 - [ ] WhatsApp and Telegram contact links
-- [ ] Support section for sending money
+- [x] Support page and homepage options for InstaPay, cards, and creator platforms
 - [ ] Arabic and English (RTL support)
 - [ ] SEO, sitemap, and Open Graph images
 - [ ] Deployment on a custom `.com` domain
@@ -98,13 +98,22 @@ The dev server runs at `http://localhost:3000`.
 │   ├── assets/css/tailwind.css   # Tailwind entry + shadcn theme variables
 │   ├── components/ui/            # shadcn-vue components (added with the CLI)
 │   └── app.vue
-├── public/                       # Static files (CV downloads, favicon, etc.)
+├── public/                       # Static files (portrait images, favicon, etc.)
 ├── components.json               # shadcn-vue configuration
 ├── nuxt.config.ts
 └── package.json
 ```
 
 Planned additions: `app/pages/`, `i18n/locales/` (`en.json`, `ar.json`), `server/api/` (contact endpoint), and a `content/` folder.
+
+## Updating the CV and Resume
+
+Edit `app/data/resume.ts` to update the personal details, experience, projects,
+skills, languages, education, and links used by the preview and exports. To
+include a portrait, set `profile.photo` to a local PNG or JPEG path under
+`public/` (for example, `/images/islam-ahmed.jpg`). The `/resume` page supports
+DOCX and TXT downloads, plus printing or saving a PDF from the browser print
+dialog.
 
 ## Adding shadcn-vue components
 
@@ -126,6 +135,13 @@ Create a `.env` file (never commit it). Variable names for each module should be
 ```bash
 # Cloudflare Turnstile
 NUXT_PUBLIC_TURNSTILE_SITE_KEY=
+# Optional public support links; leave blank until ready to accept contributions
+NUXT_PUBLIC_SUPPORT_INSTAPAY_URL=
+NUXT_PUBLIC_SUPPORT_CARD_CHECKOUT_URL=
+NUXT_PUBLIC_SUPPORT_BUY_ME_A_COFFEE_URL=
+NUXT_PUBLIC_SUPPORT_KO_FI_URL=
+NUXT_PUBLIC_SUPPORT_GITHUB_SPONSORS_URL=
+NUXT_PUBLIC_SUPPORT_PATREON_URL=
 # Turnstile secret key, Resend API key, and Umami id/host:
 # see each module's documentation for the exact names
 ```
@@ -141,7 +157,11 @@ Before launch:
 - [ ] Switch `nuxt-api-shield` storage from `fs` to a driver supported by the host
 - [ ] Configure Umami `id` and `host`
 - [ ] Add Turnstile and email provider keys on the host
+- [ ] Add public support-page links you use to the host environment
 - [ ] Check Lighthouse and accessibility scores
+
+The support page only links to secure HTTPS payment pages. Card details and banking
+credentials must stay with the payment provider; do not put them in site configuration.
 
 ## Contact
 

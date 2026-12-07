@@ -15,6 +15,7 @@ const navItems = computed(() => [
 	{ label: t("nav.skills"), to: "/skills" },
 	{ label: t("nav.projects"), to: "/projects" },
 	{ label: t("nav.blog"), to: "/blog" },
+	{ label: t("nav.resume"), to: "/resume" },
 	{ label: t("nav.contact"), to: "/contact" },
 ]);
 
@@ -100,7 +101,9 @@ const iconBtnClass =
 					>
 						{{ siteConfig.name }}
 					</p>
-					<p class="truncate text-xs text-muted-foreground">
+					<p
+						class="hidden truncate text-xs text-muted-foreground sm:block"
+					>
 						{{ t("hero.role") }}
 					</p>
 				</div>
@@ -108,7 +111,7 @@ const iconBtnClass =
 
 			<nav
 				:aria-label="t('header.navigation')"
-				class="ms-6 hidden items-center gap-1 lg:flex"
+				class="ms-6 hidden items-center gap-1 xl:flex"
 			>
 				<NuxtLink
 					v-for="item in navItems"
@@ -183,16 +186,15 @@ const iconBtnClass =
 					</div>
 				</div>
 
-				<a
-					href="/cv.pdf"
-					download
-					class="ms-1 inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:px-4"
+				<NuxtLink
+					:to="localePath('/resume')"
+					class="ms-1 hidden h-9 items-center gap-1.5 rounded-full bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:inline-flex sm:px-4"
 				>
-					<Icon name="lucide:download" class="size-4" />
+					<Icon name="lucide:file-user" class="size-4" />
 					<span class="hidden sm:inline">{{
-						t("header.downloadCv")
+						t("header.viewResume")
 					}}</span>
-				</a>
+				</NuxtLink>
 
 				<div class="relative">
 					<button
@@ -242,7 +244,7 @@ const iconBtnClass =
 
 				<button
 					type="button"
-					:class="[iconBtnClass, 'lg:hidden']"
+					:class="[iconBtnClass, 'xl:hidden']"
 					:aria-label="
 						mobileOpen
 							? t('header.closeMenu')

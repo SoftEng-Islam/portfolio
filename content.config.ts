@@ -17,6 +17,9 @@ export default defineContentConfig({
 				featured: z.boolean().default(false),
 				lang: z.string().optional(),
 				order: z.number().optional(),
+				status: z.string().optional(),
+				scope: z.enum(["small", "medium"]).optional(),
+				live: z.string().url().optional(),
 			}),
 		}),
 		timeline: defineCollection({

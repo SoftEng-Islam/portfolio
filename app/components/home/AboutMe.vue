@@ -30,37 +30,84 @@ const { data: timeline } = await useAsyncData(
 </script>
 
 <template>
-	<section class="border-t border-border/60 px-6 py-16">
-		<RevealOnScroll>
-			<div class="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2">
-				<div>
-					<h2 class="text-2xl font-bold tracking-tight">
-						{{ t("home.about.title") }}
-					</h2>
-					<p class="mt-4 leading-relaxed text-muted-foreground">
+	<section class="home-about-section border-t border-border/60 px-6 py-16">
+		<RevealOnScroll class="mx-auto w-full">
+			<div class="home-about-layout mx-auto grid max-w-5xl">
+				<aside class="home-about-art" aria-hidden="true">
+					<div class="home-about-art__frame">
+						<span
+							class="home-about-art__orbit home-about-art__orbit--one"
+						></span>
+						<span
+							class="home-about-art__orbit home-about-art__orbit--two"
+						></span>
+						<span
+							class="home-about-art__cross home-about-art__cross--one"
+						></span>
+						<span
+							class="home-about-art__cross home-about-art__cross--two"
+						></span>
+						<span class="home-about-art__monogram">IA</span>
+						<span class="home-about-art__spark">
+							<Icon name="lucide:sparkles" class="size-5" />
+						</span>
+						<span class="home-about-art__signature">IA / 01</span>
+					</div>
+				</aside>
+				<div class="home-about-story">
+					<p class="home-about-story__eyebrow">07 / 10</p>
+					<h2>{{ t("home.about.title") }}</h2>
+					<p class="home-about-story__copy">
 						{{ t("home.about.bio") }}
 					</p>
-				</div>
-				<div v-if="timeline?.length">
-					<h3 class="font-semibold text-muted-foreground">
-						{{ t("home.about.timelineTitle") }}
-					</h3>
-					<ol class="mt-4 space-y-5 border-s-2 border-border ps-5">
-						<li v-for="item in timeline" :key="item.year">
+					<div v-if="timeline?.length" class="home-about-journey">
+						<div class="home-about-journey__heading">
 							<span
-								class="ms-[-1.6rem] inline-block rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground"
+								class="home-about-journey__icon"
+								aria-hidden="true"
 							>
-								{{ item.year }}
+								<Icon name="lucide:route" class="size-4" />
 							</span>
-							<p class="mt-1 font-medium">{{ item.title }}</p>
-							<p
-								v-if="item.text"
-								class="text-sm text-muted-foreground"
+							<h3 class="home-about-journey__title">
+								{{ t("home.about.timelineTitle") }}
+							</h3>
+							<span
+								class="home-about-journey__rule"
+								aria-hidden="true"
+							></span>
+						</div>
+						<ol class="home-about-timeline">
+							<li
+								v-for="(item, index) in timeline"
+								:key="item.year"
+								class="home-about-timeline__item"
+								:style="{ '--timeline-order': index }"
 							>
-								{{ item.text }}
-							</p>
-						</li>
-					</ol>
+								<time
+									:datetime="item.year"
+									class="home-about-timeline__year"
+								>
+									{{ item.year }}
+								</time>
+								<div class="home-about-timeline__body">
+									<h4 class="home-about-timeline__heading">
+										{{ item.title }}
+									</h4>
+									<p
+										v-if="item.text"
+										class="home-about-timeline__copy"
+									>
+										{{ item.text }}
+									</p>
+								</div>
+								<Icon
+									name="lucide:arrow-up-right"
+									class="home-about-timeline__arrow size-4"
+									aria-hidden="true"
+								/>
+							</li>
+						</ol>
+					</div>
 				</div>
 			</div>
 		</RevealOnScroll>

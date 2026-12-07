@@ -14,8 +14,9 @@
    ============================================================ */
 
 @theme inline {
-	--font-sans: "Plus Jakarta Sans", "Inter", "Tajawal", sans-serif;
-	--font-heading: var(--font-sans);
+	--font-sans: "DM Sans", "IBM Plex Sans Arabic", sans-serif;
+	--font-heading: "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+	--font-mono: "JetBrains Mono", monospace;
 
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -76,38 +77,38 @@
 }
 
 /* ============================================================
-   LIGHT THEME
+   LIGHT THEME (default)
    ============================================================ */
 
 :root {
 	color-scheme: light;
 
 	/* Base */
-	--background: #f5f4ef;
-	--foreground: #17160f;
+	--background: #f2f1ed;
+	--foreground: #171815;
 
 	/* Components */
-	--card: #ffffff;
-	--card-foreground: #17160f;
+	--card: #faf9f6;
+	--card-foreground: #171815;
 
-	--popover: #ffffff;
-	--popover-foreground: #17160f;
+	--popover: #faf9f6;
+	--popover-foreground: #171815;
 
 	/* Brand */
-	--primary: #e4532a;
+	--primary: #d95f42;
 	--primary-foreground: #ffffff;
 
 	/* Secondary */
-	--secondary: #ecebe4;
-	--secondary-foreground: #17160f;
+	--secondary: #e8e7e1;
+	--secondary-foreground: #171815;
 
 	/* Muted */
-	--muted: #ecebe4;
-	--muted-foreground: #78756b;
+	--muted: #e8e7e1;
+	--muted-foreground: #706f69;
 
 	/* Accent */
-	--accent: #ecebe4;
-	--accent-foreground: #17160f;
+	--accent: #e8e7e1;
+	--accent-foreground: #171815;
 
 	/* Status */
 	--destructive: #c03a26;
@@ -119,7 +120,7 @@
 	/* Borders and inputs */
 	--border: #e3e0d6;
 	--input: #e3e0d6;
-	--ring: #e4532a;
+	--ring: #d95f42;
 
 	/* Charts */
 	--chart-1: #78756b;
@@ -131,12 +132,12 @@
 	/* Sidebar */
 	--sidebar: #ffffff;
 	--sidebar-foreground: #17160f;
-	--sidebar-primary: #e4532a;
+	--sidebar-primary: #d95f42;
 	--sidebar-primary-foreground: #ffffff;
 	--sidebar-accent: #ecebe4;
 	--sidebar-accent-foreground: #17160f;
-	--sidebar-border: #e3e0d6;
-	--sidebar-ring: #e4532a;
+	--sidebar-border: #deddd6;
+	--sidebar-ring: #d95f42;
 
 	/* Radius */
 	--radius: 0.625rem;
@@ -153,67 +154,67 @@
 }
 
 /* ============================================================
-   DARK THEME
+   DARK THEME (default)
    ============================================================ */
 
 .dark {
 	color-scheme: dark;
 
 	/* Base */
-	--background: #17160f;
-	--foreground: #f5f4ef;
+	--background: #0e0f0d;
+	--foreground: #f1f0eb;
 
 	/* Components */
-	--card: #222119;
-	--card-foreground: #f5f4ef;
+	--card: #171815;
+	--card-foreground: #f1f0eb;
 
-	--popover: #222119;
-	--popover-foreground: #f5f4ef;
+	--popover: #1b1c19;
+	--popover-foreground: #f1f0eb;
 
 	/* Brand */
-	--primary: #e4532a;
+	--primary: #f07858;
 	--primary-foreground: #ffffff;
 
 	/* Secondary */
-	--secondary: #302f27;
-	--secondary-foreground: #f5f4ef;
+	--secondary: #20211e;
+	--secondary-foreground: #f1f0eb;
 
 	/* Muted */
-	--muted: #302f27;
-	--muted-foreground: #a7a397;
+	--muted: #1b1c19;
+	--muted-foreground: #a3a29b;
 
 	/* Accent */
-	--accent: #302f27;
-	--accent-foreground: #f5f4ef;
+	--accent: #242521;
+	--accent-foreground: #f1f0eb;
 
 	/* Status */
 	--destructive: #c03a26;
 	--destructive-foreground: #ffffff;
 
 	--warning: #d99b36;
-	--warning-foreground: #17160f;
+	--warning-foreground: #171815;
 
 	/* Borders and inputs */
 	--border: #3a382f;
 	--input: #454339;
-	--ring: #e4532a;
+	--ring: #f07858;
 
 	/* Charts */
 	--chart-1: #a7a397;
-	--chart-2: #e4532a;
+	--chart-2: #f07858;
 	--chart-3: #4caa6b;
 	--chart-4: #d99b36;
 	--chart-5: #6e96e9;
 
 	/* Sidebar */
-	--sidebar: #1d1c15;
-	--sidebar-foreground: #f5f4ef;
-	--sidebar-primary: #e4532a;
+	--sidebar: #141512;
+	--sidebar-foreground: #f1f0eb;
+	--sidebar-primary: #f07858;
 	--sidebar-primary-foreground: #ffffff;
-	--sidebar-accent: #302f27;
-	--sidebar-accent-foreground: #f5f4ef;
-	--sidebar-border: #3a382f;
-	--sidebar-ring: #e4532a;
+	--sidebar-accent: #242521;
+	--sidebar-accent-foreground: #f1f0eb;
+	--sidebar-border: #30312d;
+	--sidebar-ring: #f07858;
 
 	/* Shadows */
 	--shadow-2xs: 0 1px 2px rgb(0 0 0 / 0.12);
@@ -228,6 +229,7 @@
 
 /* ============================================================
    BASE STYLES
+   (the body gradient background lives in main.css)
    ============================================================ */
 
 @layer base {
@@ -241,6 +243,15 @@
 
 	body {
 		@apply min-h-screen bg-background text-foreground font-sans antialiased;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-heading);
 	}
 
 	button,

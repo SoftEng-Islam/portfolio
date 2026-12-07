@@ -40,29 +40,43 @@ const items = [
 </script>
 
 <template>
-	<section class="border-t border-border/60 px-6 py-16">
+	<section class="home-why-section border-t border-border/60 px-6 py-16">
 		<div class="mx-auto max-w-5xl">
-			<div class="flex flex-col gap-2">
-				<span class="df-gradient-text text-sm font-semibold tracking-wide uppercase">
-					Why me
-				</span>
-				<h2 class="text-2xl font-bold tracking-tight">
-					Hire me and you'll never wonder what I'm doing
-				</h2>
+			<div class="home-why-heading">
+				<p class="home-why-heading__eyebrow">
+					<span>02 / 10</span>
+				</p>
+				<h2>Hire me and you'll never wonder what I'm doing</h2>
 			</div>
-			<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			<div class="home-why-grid">
 				<RevealOnScroll
-					v-for="item in items"
+					v-for="(item, index) in items"
 					:key="item.title"
-					class="h-full"
+					class="home-why-reveal"
+					:style="{ '--reveal-order': index }"
 				>
-					<TiltCard>
-						<span class="df-icon-chip" aria-hidden="true">
-							<Icon :name="item.icon" class="size-5" />
-						</span>
-						<span class="df-title">{{ item.title }}</span>
-						<span class="df-text">{{ item.description }}</span>
-					</TiltCard>
+					<article
+						class="home-why-card"
+						:class="`home-why-card--${index % 3}`"
+					>
+						<div class="home-why-card__top">
+							<span class="home-why-card__number">
+								{{ String(index + 1).padStart(2, "0") }}
+							</span>
+							<span
+								class="home-why-card__icon"
+								aria-hidden="true"
+							>
+								<Icon :name="item.icon" class="size-5" />
+							</span>
+						</div>
+						<h3>{{ item.title }}</h3>
+						<p>{{ item.description }}</p>
+						<span
+							class="home-why-card__underline"
+							aria-hidden="true"
+						></span>
+					</article>
 				</RevealOnScroll>
 			</div>
 		</div>

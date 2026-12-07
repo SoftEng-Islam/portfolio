@@ -1,4 +1,4 @@
-<!-- <script setup lang="ts">
+<script setup lang="ts">
 const { locale, localeProperties } = useI18n();
 const colorTheme = usePortfolioTheme();
 useHead({
@@ -8,7 +8,7 @@ useHead({
 		"data-theme": () => colorTheme.value,
 	},
 });
-</script> -->
+</script>
 
 <template>
 	<div>

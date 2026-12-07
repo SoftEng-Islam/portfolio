@@ -5,6 +5,8 @@
 		"skills": "Skills",
 		"projects": "Projects",
 		"blog": "Blog",
+		"resume": "Resume",
+		"support": "Support me",
 		"contact": "Contact"
 	},
 	"hero": {
@@ -13,7 +15,7 @@
 		"cta": "Get in touch"
 	},
 	"header": {
-		"downloadCv": "Download CV",
+		"viewResume": "View resume",
 		"colorTheme": "Color theme",
 		"language": "Language",
 		"navigation": "Main navigation",
@@ -31,8 +33,141 @@
 	"blog": {
 		"empty": "No posts yet."
 	},
+	"projects": {
+		"inventory": "PROJECTS · {count}",
+		"description": "A curated catalog of software projects and digital products. Explore the work, search the tools, and check back as new releases are added.",
+		"browse": "Browse catalog",
+		"all": "All listings",
+		"projectsOnly": "Projects",
+		"digital": "Digital products",
+		"comingSoon": "Digital downloads and resources will be added here later.",
+		"catalog": "Project catalog",
+		"searchLabel": "Search projects",
+		"searchPlaceholder": "Search projects, technologies, tools...",
+		"clearSearch": "Clear search",
+		"viewOptions": "Catalog view",
+		"gridView": "Card view",
+		"listView": "List view",
+		"resultCount": "{count} results",
+		"projectType": "Project",
+		"statusInProgress": "In progress",
+		"statusConcept": "Fictional concept",
+		"scopeSmall": "Small scope",
+		"scopeMedium": "Medium scope",
+		"previewLabel": "Responsive design preview",
+		"previewNotice": "Fictional UI concept for visualization only. Screen data and controls are illustrative, not functional.",
+		"previewAccessibleLabel": "Visual interface concept for {name}",
+		"technologies": "Technologies used",
+		"viewProject": "View project",
+		"visitSite": "Visit website",
+		"noDigitalProducts": "No digital products are listed yet. Check back later.",
+		"noSearchResults": "No projects match your search. Try another keyword."
+	},
 	"contact": {
-		"description": "Have a project in mind? Let's talk."
+		"seoTitle": "Let's talk about your project",
+		"eyebrow": "LET'S TALK ABOUT YOUR PROJECT",
+		"title": "Let's make a good idea happen.",
+		"description": "From a focused website to a complete product interface, share what you're working on and I'll help you find a thoughtful next step.",
+		"optionsTitle": "Contact details and what to expect",
+		"emailTitle": "Start with a note",
+		"emailDescription": "Tell me what you're building, what you need, or what you're still figuring out.",
+		"emailCta": "Write me an email",
+		"channelsTitle": "Reach me another way",
+		"channelsDescription": "Choose the channel that feels easiest.",
+		"channels": {
+			"whatsapp": "WhatsApp",
+			"linkedin": "LinkedIn",
+			"github": "GitHub"
+		},
+		"brief": {
+			"title": "A helpful first message",
+			"description": "No polished brief needed. If you can, tell me:",
+			"idea": "What you'd like to build",
+			"audience": "Who it's for and what it should do",
+			"details": "Any examples, timeline, or constraints"
+		},
+		"process": {
+			"title": "What happens next",
+			"stepOneTitle": "I read your note",
+			"stepOneDescription": "I'll review your goals and any references you share.",
+			"stepTwoTitle": "We clarify the scope",
+			"stepTwoDescription": "We'll talk through requirements and what's realistic.",
+			"stepThreeTitle": "We plan the next step",
+			"stepThreeDescription": "If it feels like a good fit, we'll decide how to move forward."
+		},
+		"closingNote": "Still shaping the idea? That's a perfectly good place to start."
+	},
+	"resume": {
+		"seoTitle": "CV & Resume — Islam Ahmed",
+		"eyebrow": "PROFILE · EXPERIENCE · SELECTED WORK",
+		"title": "CV & Resume",
+		"description": "A clear overview of my experience, selected work, and core skills. Choose a theme, then print or download an editable copy.",
+		"documentLabel": "Curriculum vitae",
+		"appearance": "Preview and export theme",
+		"light": "Light",
+		"dark": "Dark",
+		"themeHint": "The selected theme is used for print/PDF and DOCX exports.",
+		"printPdf": "Print / Save PDF",
+		"downloadDocx": "Download DOCX",
+		"downloadTxt": "Download TXT",
+		"preparingDocx": "Preparing DOCX...",
+		"exportError": "Could not create the DOCX file. Please try again.",
+		"photoAlt": "Portrait of Islam Ahmed",
+		"sections": {
+			"summary": "Professional profile",
+			"experience": "Experience",
+			"projects": "Selected projects",
+			"skills": "Core skills",
+			"languages": "Languages",
+			"links": "Professional links",
+			"education": "Education",
+			"certifications": "Certifications"
+		},
+		"skillGroups": {
+			"frontend": "Frontend",
+			"backend": "Backend & data",
+			"design": "Design & quality",
+			"systems": "Systems & tools"
+		},
+		"visitProject": "View project",
+		"technologies": "Technologies"
+	},
+	"support": {
+		"eyebrow": "KEEP THE WORK GOING",
+		"homeTitle": "Support my work",
+		"title": "Help me keep building and sharing",
+		"description": "If my work, open-source projects, or resources have helped you, your support helps me keep creating, maintain free tools, and share what I learn. Every contribution is completely optional and appreciated.",
+		"notActive": "Not active yet",
+		"setupHint": "This payment option will be available once its secure payment link is configured.",
+		"secureRedirect": "Continue through the secure payment page.",
+		"continue": "Continue to payment",
+		"privacyNote": "Payments are handled by the linked payment service. This website never asks for or stores your card number or banking password.",
+		"methods": {
+			"instapay": {
+				"title": "Support with InstaPay",
+				"description": "Send a voluntary contribution through an InstaPay payment link."
+			},
+			"card": {
+				"title": "Support with a CIB debit card",
+				"description": "Use a secure hosted checkout link that accepts your CIB debit card."
+			},
+			"buyMeACoffee": {
+				"title": "Buy Me a Coffee",
+				"description": "Leave a one-time coffee tip through my creator page."
+			},
+			"koFi": {
+				"title": "Ko-fi",
+				"description": "Send a one-time tip or choose a recurring membership."
+			},
+			"githubSponsors": {
+				"title": "GitHub Sponsors",
+				"description": "Sponsor my open-source work directly on GitHub."
+			},
+			"patreon": {
+				"title": "Patreon",
+				"description": "Join my membership for ongoing support and updates."
+			}
+		}
 	},
 	"skills": {
 		"subtitle": "The tools and technologies I use every day — and what I'm currently exploring.",
@@ -46,7 +181,7 @@
 		"resume": {
 			"title": "CV & Resume",
 			"description": "A snapshot of my experience, projects and the tools I work with.",
-			"download": "Download CV",
+			"viewResume": "View full CV",
 			"viewProjects": "View projects"
 		},
 		"why": {
@@ -138,6 +273,10 @@
 					"a": "Yes. Every project comes with a 30-day bug-fix window, and I offer ongoing maintenance plans for updates, monitoring and small improvements."
 				}
 			]
+		},
+		"email": {
+			"title": "Send me an email",
+			"description": "Have a project, a question, or an idea? Write to me directly — I'd be glad to hear from you."
 		}
 	},
 	"about": {
@@ -219,6 +358,7 @@
 	},
 	"footer": {
 		"tagline": "Freelance web developer & UI/UX designer.",
+		"socialLinks": "Follow me",
 		"quickLinks": "Quick links",
 		"ctaTitle": "Have a project in mind?",
 		"ctaButton": "Let's talk",
