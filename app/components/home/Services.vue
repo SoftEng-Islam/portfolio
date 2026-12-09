@@ -83,7 +83,7 @@ const { data: services } = await useAsyncData(
 								aria-hidden="true"
 							>
 								<Icon
-									:name="icons[i % icons.length]"
+									:name="icons[i % icons.length] ?? 'lucide:code-2'"
 									class="size-5"
 								/>
 							</span>

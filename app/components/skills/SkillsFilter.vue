@@ -9,7 +9,7 @@ export interface FilterOption {
 	count: number;
 }
 
-const props = defineProps<{
+defineProps<{
 	options: FilterOption[];
 	modelValue: string;
 }>();

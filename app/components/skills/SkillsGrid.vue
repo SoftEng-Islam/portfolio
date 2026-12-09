@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAutoAnimate } from "@formkit/auto-animate/vue";
 
-const { t, locale } = useI18n();
+const { t } = useI18n();
 
 export interface SkillItem {
 	name: string;

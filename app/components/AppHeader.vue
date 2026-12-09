@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onClickOutside } from "@vueuse/core";
 import type { PortfolioColorTheme } from "~/composables/usePortfolioTheme";
+import { profileImages } from "~/data/profileImages";
 
 const { t, locale, locales, setLocale } = useI18n();
 const localePath = useLocalePath();
@@ -25,17 +26,6 @@ const isActive = (to: string) => {
 		? route.path === "/"
 		: route.path === path || route.path.startsWith(`${path}/`);
 };
-
-const initials = computed(() => {
-	const parts = siteConfig.name?.trim().split(/\s+/) ?? [];
-	return (
-		parts
-			.slice(0, 2)
-			.map((p) => p[0])
-			.join("")
-			.toUpperCase() || "•"
-	);
-});
 
 const themeOptions: { id: PortfolioColorTheme; color: string }[] = [
 	{ id: "default", color: "oklch(0.205 0 0)" },
@@ -88,12 +78,13 @@ const iconBtnClass =
 				:to="localePath('/')"
 				class="flex min-w-0 items-center gap-3"
 			>
-				<div
-					class="grid size-10 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-bold text-primary ring-2 ring-primary/30"
-					aria-hidden="true"
-				>
-					{{ initials }}
-				</div>
+				<img
+					:src="profileImages.avatar"
+					:alt="siteConfig.name"
+					width="128"
+					height="128"
+					class="size-10 shrink-0 rounded-full object-cover ring-2 ring-primary/30"
+				/>
 				<div class="min-w-0 leading-tight">
 					<p
 						class="truncate text-sm font-semibold text-foreground"

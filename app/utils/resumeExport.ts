@@ -1,4 +1,6 @@
 import {
+	getResumeProfile,
+	getResumeProjects,
 	resumeData,
 	type LocalizedList,
 	type LocalizedText,
@@ -25,6 +27,7 @@ interface ResumeExportOptions {
 	locale: ResumeLocale;
 	theme: ResumeTheme;
 	labels: ResumeExportLabels;
+	siteUrl: string;
 }
 
 const localize = (value: LocalizedText, locale: ResumeLocale) => value[locale];
@@ -34,8 +37,10 @@ const localizeList = (value: LocalizedList, locale: ResumeLocale) =>
 export function createResumeText(
 	locale: ResumeLocale,
 	labels: ResumeExportLabels,
+	siteUrl: string,
 ): string {
-	const profile = resumeData.profile;
+	const profile = getResumeProfile(siteUrl);
+	const projects = getResumeProjects(siteUrl);
 	const lines = [
 		profile.name,
 		localize(profile.headline, locale),
@@ -64,7 +69,7 @@ export function createResumeText(
 	}
 
 	lines.push(labels.projects.toUpperCase());
-	for (const project of resumeData.projects) {
+	for (const project of projects) {
 		lines.push(
 			`${project.name} | ${localize(project.role, locale)} | ${localize(project.period, locale)}`,
 			localize(project.description, locale),
@@ -122,10 +127,12 @@ export async function createResumeDocx({
 	locale,
 	theme,
 	labels,
+	siteUrl,
 }: ResumeExportOptions): Promise<Blob> {
 	const { AlignmentType, Document, ImageRun, Packer, Paragraph, TextRun } =
 		await import("docx");
-	const profile = resumeData.profile;
+	const profile = getResumeProfile(siteUrl);
+	const projects = getResumeProjects(siteUrl);
 	const isRtl = locale === "ar";
 	const alignment = isRtl ? AlignmentType.RIGHT : AlignmentType.LEFT;
 	const font = isRtl ? "Arial" : "Aptos";
@@ -223,7 +230,7 @@ export async function createResumeDocx({
 						transformation: { width: 84, height: 84 },
 						altText: {
 							name: labels.photoAlt,
-							descr: labels.photoAlt,
+							description: labels.photoAlt,
 						},
 					}),
 				],
@@ -280,7 +287,7 @@ export async function createResumeDocx({
 	}
 
 	addSectionHeading(labels.projects);
-	for (const project of resumeData.projects) {
+	for (const project of projects) {
 		addParagraph(
 			`${project.name}  |  ${localize(project.period, locale)}`,
 			{ bold: true, size: 21, after: 50 },

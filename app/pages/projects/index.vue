@@ -91,7 +91,12 @@ const filteredProjects = computed(() => {
 	);
 });
 
-useSeoMeta({ title: () => t("nav.projects") });
+useSeoMeta({
+	title: () => t("nav.projects"),
+	description: () => t("projects.description"),
+	ogTitle: () => t("nav.projects"),
+	ogDescription: () => t("projects.description"),
+});
 </script>
 
 <template>

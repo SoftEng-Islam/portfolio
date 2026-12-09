@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import {
+	getResumeProfile,
+	getResumeProjects,
 	resumeData,
 	type LocalizedList,
 	type LocalizedText,
@@ -13,9 +15,11 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const profile = resumeData.profile;
+const siteConfig = useSiteConfig();
+const profile = computed(() => getResumeProfile(siteConfig.url));
+const projects = computed(() => getResumeProjects(siteConfig.url));
 const featuredLinks = computed(() =>
-	profile.links.filter((link) => link.featured),
+	profile.value.links.filter((link) => link.featured),
 );
 
 function localize(value: LocalizedText) {
@@ -40,6 +44,8 @@ function localizeList(value: LocalizedList) {
 					v-if="profile.photo"
 					:src="profile.photo"
 					:alt="t('resume.photoAlt')"
+					width="480"
+					height="480"
 					class="resume-document__portrait"
 				/>
 				<div
@@ -135,7 +141,7 @@ function localizeList(value: LocalizedList) {
 				</section>
 
 				<section
-					v-if="resumeData.projects.length"
+					v-if="projects.length"
 					class="resume-document__section"
 					aria-labelledby="resume-projects-heading"
 				>
@@ -143,7 +149,7 @@ function localizeList(value: LocalizedList) {
 						{{ t("resume.sections.projects") }}
 					</h3>
 					<article
-						v-for="project in resumeData.projects"
+						v-for="project in projects"
 						:key="project.name"
 						class="resume-project"
 					>

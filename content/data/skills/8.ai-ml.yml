@@ -9,4 +9,4 @@ items:
   - { name: Prompt engineering, icon: "material-symbols:edit-note", level: 80 }
   - { name: LangChain, icon: "simple-icons:langchain", level: 40, learning: true }
   - { name: Stripe, icon: "simple-icons:stripe", level: 82 }
-  - { name: OAuth 2.0, icon: "simple-icons:oauth", level: 85 }
+  - { name: OAuth 2.0, icon: "material-symbols:key", level: 85 }

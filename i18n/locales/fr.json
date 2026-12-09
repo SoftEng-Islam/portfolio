@@ -31,6 +31,7 @@
 		"violet": "Violet"
 	},
 	"blog": {
+		"description": "Notes sur le développement web, le design produit et les outils qui accompagnent mon travail.",
 		"empty": "Aucun article pour le moment."
 	},
 	"projects": {
@@ -98,7 +99,7 @@
 		"closingNote": "Votre idée est encore en cours de réflexion ? C'est aussi un bon point de départ."
 	},
 	"resume": {
-		"seoTitle": "CV — Islam Ahmed",
+		"seoTitle": "CV",
 		"eyebrow": "PROFIL · EXPÉRIENCE · PROJETS",
 		"title": "CV et parcours",
 		"description": "Un aperçu clair de mon expérience, de projets sélectionnés et de mes compétences clés. Choisissez un thème, puis imprimez ou téléchargez une version modifiable.",
@@ -281,7 +282,7 @@
 	},
 	"about": {
 		"seo": {
-			"title": "À propos — Islam Ahmed",
+			"title": "À propos",
 			"description": "Développeur logiciel, 8+ ans. Vue/Nuxt, scripts shell, NixOS. Basé au Caire, freelance mondial."
 		},
 		"header": {
@@ -321,11 +322,6 @@
 					"detail": "Une configuration NixOS basée sur Flake qui rend un bureau Hyprland complet reproductible en une seule commande."
 				},
 				{
-					"year": "TODO",
-					"title": "TODO: jalon antérieur",
-					"detail": "TODO"
-				},
-				{
 					"year": "2017",
 					"title": "Passage au freelance à temps plein",
 					"detail": "J'ai quitté le salariat pour travailler de manière indépendante sur des projets web. Vue 2 à l'époque."
@@ -347,8 +343,7 @@
 			"items": [
 				"Nuxt 4 et les nouvelles API Content v3 — ce site en est le banc d'essai.",
 				"Les patterns de modules NixOS et la composition de Flakes — documentés dans nixxin.",
-				"Écrire davantage : des articles plus courts et plus techniques sur OpenQuery.",
-				"TODO: ajouter un autre point de focus."
+				"Écrire davantage : des articles plus courts et plus techniques sur OpenQuery."
 			]
 		},
 		"cta": {
@@ -363,6 +358,12 @@
 		"ctaTitle": "Un projet en tête ?",
 		"ctaButton": "Discutons",
 		"rights": "Tous droits réservés."
+	},
+	"skillsPage": {
+		"seo": {
+			"title": "Compétences",
+			"description": "Vue 3, Nuxt, TypeScript, NixOS, scripts shell et plus encore. Plus de huit ans d'expérience en développement web et systèmes."
+		}
 	},
 	"nuxtSiteConfig": {
 		"name": "Islam Ahmed",

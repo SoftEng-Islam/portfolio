@@ -6,8 +6,9 @@ const { data: groups } = await useAsyncData(
 	async () => {
 		const items = await queryCollection("skills").all();
 		return items
-			.map((group) => ({
-				key: (group as { stem?: string }).stem ?? group.path,
+			.map((group, index) => ({
+				key: String(group.order ?? index),
+				order: group.order ?? index,
 				title:
 					typeof group.title === "string"
 						? group.title
@@ -19,7 +20,7 @@ const { data: groups } = await useAsyncData(
 				items: group.items ?? [],
 			}))
 			.filter((group) => group.title)
-			.sort((a, b) => (a.key ?? "").localeCompare(b.key ?? ""));
+			.sort((a, b) => a.order - b.order);
 	},
 	{ watch: [locale] },
 );

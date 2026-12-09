@@ -15,6 +15,7 @@ import { createResumeDocx, createResumeText } from "~/utils/resumeExport";
 import type { ResumeLocale, ResumeTheme } from "~/data/resume";
 
 const { t, locale } = useI18n();
+const siteConfig = useSiteConfig();
 const currentLocale = computed<ResumeLocale>(() => {
 	if (locale.value === "ar" || locale.value === "fr") return locale.value;
 	return "en";
@@ -62,7 +63,11 @@ function downloadBlob(blob: Blob, filename: string) {
 
 function downloadTxt() {
 	exportError.value = "";
-	const content = createResumeText(currentLocale.value, exportLabels.value);
+	const content = createResumeText(
+		currentLocale.value,
+		exportLabels.value,
+		siteConfig.url,
+	);
 	const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
 	downloadBlob(blob, `islam-ahmed-cv-${currentLocale.value}.txt`);
 }
@@ -76,6 +81,7 @@ async function downloadDocx() {
 			locale: currentLocale.value,
 			theme: theme.value,
 			labels: exportLabels.value,
+			siteUrl: siteConfig.url,
 		});
 		downloadBlob(blob, `islam-ahmed-cv-${currentLocale.value}.docx`);
 	} catch (error) {

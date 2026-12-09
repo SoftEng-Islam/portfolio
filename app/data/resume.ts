@@ -1,3 +1,5 @@
+import { profileImages } from "~/data/profileImages";
+
 export type ResumeLocale = "en" | "ar" | "fr";
 export type ResumeTheme = "light" | "dark";
 export type ResumeSkillGroupId = "frontend" | "backend" | "design" | "systems";
@@ -80,13 +82,12 @@ export const resumeData: ResumeData = {
 		},
 		email: "softeng.islam@gmail.com",
 		phone: "+20 101 484 7334",
-		website: "https://softeng-islam.github.io",
-		// Set to a local PNG or JPEG under public/ to include a portrait in previews and exports.
-		photo: "",
+		website: "",
+		photo: profileImages.resume,
 		links: [
 			{
 				label: "Portfolio",
-				url: "https://softeng-islam.github.io",
+				url: "",
 				featured: true,
 			},
 			{
@@ -216,7 +217,7 @@ export const resumeData: ResumeData = {
 				fr: "Un portfolio multilingue et un catalogue de projets conçus dans Figma et développés avec Nuxt 4, Tailwind CSS et shadcn-vue.",
 			},
 			technologies: ["Nuxt 4", "Vue 3", "Tailwind CSS", "shadcn-vue"],
-			url: "https://softeng-islam.github.io",
+			url: "",
 		},
 		{
 			name: "nixxin",
@@ -304,3 +305,21 @@ export const resumeData: ResumeData = {
 	education: [],
 	certifications: [],
 };
+
+export function getResumeProfile(siteUrl: string): ResumeData["profile"] {
+	return {
+		...resumeData.profile,
+		website: siteUrl,
+		links: resumeData.profile.links.map((link) =>
+			link.label === "Portfolio" ? { ...link, url: siteUrl } : link,
+		),
+	};
+}
+
+export function getResumeProjects(siteUrl: string): ResumeProject[] {
+	return resumeData.projects.map((project) =>
+		project.name === "Personal Portfolio"
+			? { ...project, url: siteUrl }
+			: project,
+	);
+}

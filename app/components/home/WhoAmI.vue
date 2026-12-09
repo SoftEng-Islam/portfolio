@@ -1,12 +1,9 @@
 <script setup lang="ts">
+import { profileImages } from "~/data/profileImages";
+
 const { t } = useI18n();
 const localePath = useLocalePath();
 const siteConfig = useSiteConfig();
-
-const initials = computed(() => {
-	const parts = siteConfig.name?.trim().split(/\s+/) ?? [];
-	return parts.slice(0, 2).map((p) => p[0]).join("").toUpperCase() || "•";
-});
 </script>
 
 <template>
@@ -61,9 +58,14 @@ const initials = computed(() => {
 								</span>
 							</div>
 							<div class="home-profile-card__identity">
-								<div class="home-profile-card__avatar" aria-hidden="true">
-									{{ initials }}
-								</div>
+								<img
+									:src="profileImages.avatar"
+									alt=""
+									width="128"
+									height="128"
+									class="home-profile-card__avatar object-cover"
+									aria-hidden="true"
+								/>
 								<div>
 									<p class="home-profile-card__name">{{ siteConfig.name }}</p>
 									<p class="home-profile-card__role">{{ t("hero.role") }}</p>

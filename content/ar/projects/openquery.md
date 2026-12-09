@@ -1,7 +1,6 @@
 ---
 title: OpenQuery
 description: منصتي للمدونة والملاحظات، مبنية بـ Nuxt 4.
-date: 2026-10-01 # غيّره للتاريخ الحقيقي
 featured: true
 order: 1
 status: in-progress

@@ -1,11 +1,7 @@
 <script setup lang="ts">
-const { t } = useI18n();
-const siteConfig = useSiteConfig();
+import { profileImages } from "~/data/profileImages";
 
-const initials = computed(() => {
-	const parts = siteConfig.name?.trim().split(/\s+/) ?? [];
-	return parts.slice(0, 2).map((p) => p[0]).join("").toUpperCase() || "IA";
-});
+const { t } = useI18n();
 
 const facts = computed(() => [
 	{ label: t("about.facts.locationLabel"),     value: t("about.facts.location") },
@@ -18,13 +14,13 @@ const facts = computed(() => [
 
 <template>
 	<aside class="flex flex-col gap-6">
-		<!-- Portrait placeholder -->
-		<div
-			class="grid aspect-square w-full max-w-[220px] place-items-center self-center rounded-3xl bg-primary/10 text-5xl font-extrabold text-primary ring-1 ring-primary/20 sm:self-start"
-			aria-hidden="true"
-		>
-			{{ initials }}
-		</div>
+		<img
+			:src="profileImages.about"
+			:alt="t('resume.photoAlt')"
+			width="800"
+			height="1000"
+			class="aspect-[4/5] w-full max-w-[220px] self-center rounded-3xl object-cover ring-1 ring-primary/20 sm:self-start"
+		/>
 
 		<!-- Quick-facts card -->
 		<div class="rounded-2xl border bg-card p-5 shadow-sm">

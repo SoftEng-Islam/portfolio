@@ -31,6 +31,7 @@
 		"violet": "Violet"
 	},
 	"blog": {
+		"description": "Notes on web development, product design, and the tools behind my work.",
 		"empty": "No posts yet."
 	},
 	"projects": {
@@ -98,7 +99,7 @@
 		"closingNote": "Still shaping the idea? That's a perfectly good place to start."
 	},
 	"resume": {
-		"seoTitle": "CV & Resume — Islam Ahmed",
+		"seoTitle": "CV & Resume",
 		"eyebrow": "PROFILE · EXPERIENCE · SELECTED WORK",
 		"title": "CV & Resume",
 		"description": "A clear overview of my experience, selected work, and core skills. Choose a theme, then print or download an editable copy.",
@@ -281,7 +282,7 @@
 	},
 	"about": {
 		"seo": {
-			"title": "About — Islam Ahmed",
+			"title": "About",
 			"description": "Software developer, 8+ years. Vue/Nuxt, shell scripting, NixOS. Based in Cairo, freelancing worldwide."
 		},
 		"header": {
@@ -321,11 +322,6 @@
 					"detail": "A flake-based NixOS configuration that makes a full Hyprland desktop reproducible from a single command."
 				},
 				{
-					"year": "TODO",
-					"title": "TODO: earlier milestone",
-					"detail": "TODO"
-				},
-				{
 					"year": "2017",
 					"title": "Started freelancing full-time",
 					"detail": "Left employment to work independently on web projects. Vue 2 at the time."
@@ -347,8 +343,7 @@
 			"items": [
 				"Nuxt 4 and the new Content v3 APIs — this site is the testbed.",
 				"NixOS module patterns and flake composition — documented in nixxin.",
-				"Writing more: shorter, more technical posts on OpenQuery.",
-				"TODO: add one more current focus item."
+				"Writing more: shorter, more technical posts on OpenQuery."
 			]
 		},
 		"cta": {
@@ -370,7 +365,7 @@
 	},
 	"skillsPage": {
 		"seo": {
-			"title": "Skills — Islam Ahmed",
+			"title": "Skills",
 			"description": "Vue 3, Nuxt, TypeScript, NixOS, shell scripting and more. 8+ years of real-world experience across frontend, backend, DevOps and systems."
 		},
 		"header": {

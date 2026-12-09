@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import ProjectDesignPreview from "~/components/projects/ProjectDesignPreview.vue";
+import { portfolioShareImage } from "~/data/profileImages";
 
 const route = useRoute();
 const { locale } = useI18n();
+const siteConfig = useSiteConfig();
+const fallbackImage = new URL(portfolioShareImage, siteConfig.url).href;
 
 const slug = computed(() => {
 	const param = route.params.slug;
@@ -15,9 +18,17 @@ const { data: project } = await useAsyncData(
 		const all = await queryCollection("content").all();
 		const exact = `/${locale.value}/projects/${slug.value}`;
 		return (
-			all.find((p) => p.path === exact) ??
-			all.find((p) => p.path === `/en/projects/${slug.value}`) ??
-			all.find((p) => p.path?.endsWith(`/projects/${slug.value}`))
+			all.find((p) => p.path === exact && p.draft !== true) ??
+			all.find(
+				(p) =>
+					p.path === `/en/projects/${slug.value}` &&
+					p.draft !== true,
+			) ??
+			all.find(
+				(p) =>
+					p.path?.endsWith(`/projects/${slug.value}`) &&
+					p.draft !== true,
+			)
 		);
 	},
 	{ watch: [slug, locale] },
@@ -31,9 +42,25 @@ if (!project.value) {
 	});
 }
 
+const sourceLocale = computed(() => project.value?.path?.split("/")[1]);
+const isLocaleFallback = computed(
+	() => sourceLocale.value !== locale.value,
+);
+const socialImage = computed(() =>
+	project.value?.image
+		? new URL(project.value.image, siteConfig.url).href
+		: fallbackImage,
+);
+
 useSeoMeta({
 	title: () => project.value?.title,
 	description: () => project.value?.description,
+	ogImage: () => socialImage.value,
+	ogImageAlt: () => project.value?.imageAlt ?? project.value?.title,
+	twitterImage: () => socialImage.value,
+	twitterImageAlt: () => project.value?.imageAlt ?? project.value?.title,
+	robots: () =>
+		isLocaleFallback.value ? "noindex,follow" : "index,follow",
 });
 </script>
 

@@ -1,5 +1,33 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from "@tailwindcss/vite";
+import { useNuxt } from "nuxt/kit";
+
+const umamiConfigured = Boolean(
+	(process.env.NUXT_UMAMI_ID || process.env.NUXT_PUBLIC_UMAMI_ID) &&
+		(process.env.NUXT_UMAMI_HOST || process.env.NUXT_PUBLIC_UMAMI_HOST),
+);
+const configuredSiteUrl = process.env.NUXT_PUBLIC_SITE_URL?.trim();
+
+if (process.env.NODE_ENV === "production" && !configuredSiteUrl) {
+	throw new Error(
+		"Set NUXT_PUBLIC_SITE_URL to the production HTTPS origin before building.",
+	);
+}
+
+const siteUrl = configuredSiteUrl
+	? new URL(configuredSiteUrl)
+	: new URL("http://localhost:3000");
+
+if (
+	siteUrl.pathname !== "/" ||
+	siteUrl.search ||
+	siteUrl.hash ||
+	(process.env.NODE_ENV === "production" && siteUrl.protocol !== "https:")
+) {
+	throw new Error(
+		"NUXT_PUBLIC_SITE_URL must be an origin (for example https://portfolio.example).",
+	);
+}
 
 export default defineNuxtConfig({
 	modules: [
@@ -16,17 +44,12 @@ export default defineNuxtConfig({
 		"@nuxt/icon/module",
 		"@nuxt/image",
 		"@nuxtjs/color-mode",
-		"@nuxtjs/turnstile",
 		"@vueuse/nuxt/module",
-		"nuxt-api-party",
-		"nuxt-api-shield",
 		"nuxt-calendly",
 		"nuxt-easy-lightbox",
 		"nuxt-marquee",
-		"nuxt-qrcode",
-		"nuxt-resend",
 		"nuxt-security",
-		"nuxt-umami",
+		...(umamiConfigured ? ["nuxt-umami"] : []),
 		"nuxt-vitalizer",
 		"shadcn-nuxt",
 	],
@@ -50,12 +73,15 @@ export default defineNuxtConfig({
 	},
 	css: ["~/assets/css/main.css"],
 	site: {
-		url: process.env.NUXT_PUBLIC_SITE_URL || "http://localhost:3000",
+		url: siteUrl.origin,
 		name: "Islam Ahmed",
 		description:
-			"Freelance web developer and UI/UX designer. I build fast, clean websites with Vue and Nuxt.",
+			"Freelance web developer and UI/UX designer with 8+ years of experience building accessible Vue and Nuxt products. Based in Greater Cairo, available worldwide.",
 		defaultLocale: "en",
 		trailingSlash: true,
+	},
+	sitemap: {
+		sources: ["/api/__sitemap__/content"],
 	},
 	routeRules: {
 		"/": { prerender: true },
@@ -63,6 +89,27 @@ export default defineNuxtConfig({
 	},
 	vite: {
 		plugins: [tailwindcss()],
+		dev: {
+			sourcemap: {
+				css: false,
+			},
+		},
+	},
+	hooks: {
+		"modules:done": () => {
+			useNuxt().hook("vite:extendConfig", (config) => {
+				const optimizeDeps = config.optimizeDeps;
+				if (optimizeDeps && Array.isArray(optimizeDeps.include)) {
+					optimizeDeps.include = optimizeDeps.include.filter(
+						(entry) => !entry.startsWith("@nuxtjs/mdc > "),
+					);
+				}
+			});
+		},
+		"vite:extendConfig": (config) => {
+			// Nuxt currently adds this deprecated Vite key; use dev.sourcemap.css instead.
+			if (config.css) delete config.css.devSourcemap;
+		},
 	},
 	eslint: {
 		config: {
@@ -101,13 +148,6 @@ export default defineNuxtConfig({
 			redirectOn: "root",
 		},
 	},
-	nitro: {
-		storage: {
-			// Local rate-limit data. Add `shield/` to .gitignore.
-			// Switch to a KV driver when you choose a host.
-			shield: { driver: "fs", base: "./shield" },
-		},
-	},
 	fonts: {
 		defaults: {
 			styles: ["normal"],
@@ -121,6 +161,7 @@ export default defineNuxtConfig({
 		],
 	},
 	ogImage: {
+		enabled: false,
 		zeroRuntime: true, // Disables dynamic server-side image generation
 	},
 	components: {
@@ -130,10 +171,6 @@ export default defineNuxtConfig({
 			{
 				path: "~/components",
 				pattern: "*.{vue,ts,tsx,js,jsx,mts,mjs}",
-				prefix: "",
-			},
-			{
-				path: "~/components/layout",
 				prefix: "",
 			},
 			{

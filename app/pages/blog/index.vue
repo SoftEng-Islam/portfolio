@@ -9,26 +9,51 @@ const { data: posts } = await useAsyncData(
 	() => `blog-${locale.value}`,
 	async () => {
 		const all = await queryCollection("content").all();
-		return all
-			.filter(
-				(post) =>
-					post.path?.includes(`/${locale.value}/blog/`) &&
-					post.draft !== true,
-			)
+		const localizedPosts = all.filter(
+			(post) =>
+				post.path?.startsWith(`/${locale.value}/blog/`) &&
+				post.draft !== true,
+		);
+		const sourcePosts =
+			localizedPosts.length || locale.value === "en"
+				? localizedPosts
+				: all.filter(
+					(post) =>
+						post.path?.startsWith("/en/blog/") &&
+						post.draft !== true,
+					);
+
+		return sourcePosts
 			.sort(
 				(a, b) =>
 					new Date(b.date ?? 0).getTime() -
 					new Date(a.date ?? 0).getTime(),
 			)
-			.map((post) => ({
-				...post,
-				slug: post.path?.split(`/${locale.value}/blog/`)[1] ?? "",
-			}));
+			.map((post) => {
+				const sourceLocale = post.path?.split("/")[1] ?? locale.value;
+				return {
+					...post,
+					slug: post.path?.split(`/${sourceLocale}/blog/`)[1] ?? "",
+				};
+			});
 	},
 	{ watch: [locale] },
 );
 
-useSeoMeta({ title: () => t("nav.blog") });
+const hasLocalizedPosts = computed(() =>
+	posts.value?.some((post) =>
+		post.path?.startsWith(`/${locale.value}/blog/`),
+	),
+);
+
+useSeoMeta({
+	title: () => t("nav.blog"),
+	description: () => t("blog.description"),
+	ogTitle: () => t("nav.blog"),
+	ogDescription: () => t("blog.description"),
+	robots: () =>
+		hasLocalizedPosts.value ? "index,follow" : "noindex,follow",
+});
 </script>
 
 <template>
