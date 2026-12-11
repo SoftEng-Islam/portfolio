@@ -1,0 +1,87 @@
+diff --git a/dist/module.mjs b/dist/module.mjs
+index aa653c4c19243e7407861edf83777c8bce5adbc1..66dde656cebbd06551a8ef86f31de72b84f909f4 100644
+--- a/dist/module.mjs
++++ b/dist/module.mjs
+@@ -1,6 +1,6 @@
+ import { useNuxt, addVitePlugin, defineNuxtModule, createResolver, addPlugin, extendViteConfig } from '@nuxt/kit';
+ import { existsSync } from 'node:fs';
+-import { onDevToolsInitialized, extendServerRpc } from '@nuxt/devtools-kit';
++import { onDevtoolsReady } from '@nuxt/devtools-kit';
+ 
+ function useViteWebSocket(nuxt = useNuxt()) {
+   return new Promise((_resolve) => {
+@@ -52,26 +52,23 @@ function setupDevToolsUI(options, moduleResolve, nuxt = useNuxt()) {
+       }
+     }
+   });
+-  nuxt.hook("devtools:customTabs", (tabs) => {
+-    tabs.push({
+-      // unique identifier
+-      name: "nuxt-a11y",
+-      // title to display in the tab
++  onDevtoolsReady((ctx) => {
++    ctx.docks.register({
++      id: "nuxt-a11y",
+       title: "Nuxt a11y",
+-      // any icon from Iconify, or a URL to an image
+       icon: "iconoir:accessibility",
+-      // iframe view
+-      view: {
+-        type: "iframe",
+-        src: DEVTOOLS_UI_ROUTE
+-      }
++      category: "modules",
++      groupId: "nuxt",
++      type: "iframe",
++      url: DEVTOOLS_UI_ROUTE
+     });
+   });
+   let isConnected = false;
+   const viteServerWs = useViteWebSocket();
+   const rpc = new Promise((promiseResolve) => {
+-    onDevToolsInitialized(async () => {
+-      const rpc2 = extendServerRpc(RPC_NAMESPACE, {
++    onDevtoolsReady((ctx) => {
++      const rpc2 = ctx.scope(RPC_NAMESPACE).rpc;
++      const handlers = {
+         getOptions() {
+           return options;
+         },
+@@ -120,8 +117,23 @@ function setupDevToolsUI(options, moduleResolve, nuxt = useNuxt()) {
+           const ws = await viteServerWs;
+           ws.send("nuxt-a11y:scrollToElement", selector);
+         }
++      };
++      for (const [name, handler] of Object.entries(handlers)) {
++        rpc2.register({
++          name,
++          type: name === "getOptions" ? "query" : "action",
++          handler
++        });
++      }
++      promiseResolve({
++        broadcast: new Proxy({}, {
++          get: (_target, method) => (...args) => rpc2.broadcast({
++            method: String(method),
++            args,
++            event: true
++          })
++        })
+       });
+-      promiseResolve(rpc2);
+     });
+   });
+   viteServerWs.then((ws) => {
+diff --git a/package.json b/package.json
+index a3efa0c0dcf2bec28c4860b8b134492d1d3bd714..661a8615c952199f52dfe015d0464cfb2bde4483 100644
+--- a/package.json
++++ b/package.json
+@@ -23,7 +23,7 @@
+     "dist"
+   ],
+   "dependencies": {
+-    "@nuxt/devtools-kit": "^3.1.1",
++    "@nuxt/devtools-kit": "^4.3.0",
+     "@nuxt/kit": "^4.2.2",
+     "axe-core": "^4.11.0",
+     "sirv": "^3.0.2"

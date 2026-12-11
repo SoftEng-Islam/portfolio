@@ -1,0 +1,81 @@
+diff --git a/dist/module.mjs b/dist/module.mjs
+index 7473a4ca963e3463d9f14d837ea42c2b3aa727b4..cc9a7a0504f60f90796e97d51d6592a628351fc0 100644
+--- a/dist/module.mjs
++++ b/dist/module.mjs
+@@ -1,5 +1,5 @@
+ import { addDevServerHandler, useNuxt, defineNuxtModule, createResolver, addTemplate, addPlugin, addComponent, addBuildPlugin, addServerPlugin } from '@nuxt/kit';
+-import { addCustomTab, onDevToolsInitialized, extendServerRpc } from '@nuxt/devtools-kit';
++import { onDevtoolsReady } from '@nuxt/devtools-kit';
+ import { existsSync } from 'node:fs';
+ import { readFile } from 'node:fs/promises';
+ import { join, dirname, resolve, parse } from 'node:path';
+@@ -41,30 +41,45 @@ function setupDevToolsUI(nuxt, resolver) {
+   } else {
+     proxyLocalClient(devtoolsUiRoute);
+   }
+-  addCustomTab({
+-    name: "hints",
+-    title: "Hints",
+-    icon: "carbon:idea",
+-    category: "analyze",
+-    view: {
++  onDevtoolsReady((ctx) => {
++    ctx.docks.register({
++      id: "hints",
++      title: "Hints",
++      icon: "carbon:idea",
++      category: "analyze",
++      groupId: "nuxt",
+       type: "iframe",
+-      src: devtoolsUiRoute
+-    }
++      url: devtoolsUiRoute
++    });
+   }, nuxt);
+   addDevServerHandler({
+     route: joinURL(nuxt.options.app.baseURL, HINTS_ROUTE),
+     handler: createHintsRouter().handler
+   });
+-  onDevToolsInitialized(() => {
+-    const rpc = extendServerRpc(RPC_NAMESPACE, {
++  onDevtoolsReady((ctx) => {
++    const rpc = ctx.scope(RPC_NAMESPACE).rpc;
++    const handlers = {
+       getHydrationMismatches,
+       clearHydrationMismatches,
+       getLazyLoadHints,
+       clearLazyLoadHint,
+       getHtmlValidateReports,
+       clearHtmlValidateReport
++    };
++    for (const [name, handler] of Object.entries(handlers)) {
++      rpc.register({
++        name,
++        type: name.startsWith("get") ? "query" : "action",
++        handler
++      });
++    }
++    globalThis.__nuxtHintsRpcBroadcast = new Proxy({}, {
++      get: (_target, method) => (...args) => rpc.broadcast({
++        method: String(method),
++        args,
++        event: true
++      })
+     });
+-    globalThis.__nuxtHintsRpcBroadcast = rpc.broadcast;
+   }, nuxt);
+ }
+ function serveBuiltClient(nuxt, clientPath, route) {
+diff --git a/package.json b/package.json
+index 46005d52ece43a508f4d0ed9a64f61dac8eb4ae1..4174b3e80f80ed5f816d1c2d40a61befa4d57acd 100644
+--- a/package.json
++++ b/package.json
+@@ -21,7 +21,7 @@
+     "dist"
+   ],
+   "dependencies": {
+-    "@nuxt/devtools-kit": "^3.4.4",
++    "@nuxt/devtools-kit": "^4.3.0",
+     "@nuxt/kit": "^4.6.1",
+     "consola": "^3.4.2",
+     "defu": "^6.1.7",

@@ -1,6 +1,9 @@
 allowBuilds:
   esbuild: true
   vue-demi: true
+overrides:
+  '@nuxt/a11y>@nuxt/devtools-kit': 4.3.0
+  '@nuxt/hints>@nuxt/devtools-kit': 4.3.0
 minimumReleaseAgeExclude:
   - '@unplugin-pwa/core@0.0.10'
   - '@unplugin-pwa/inspector@0.0.10'
@@ -8,3 +11,6 @@ minimumReleaseAgeExclude:
   - '@vite-pwa/nuxt-core@2.0.5'
   - '@vite-pwa/nuxt-vite@2.0.5'
   - '@vite-pwa/nuxt@2.0.5'
+patchedDependencies:
+  '@nuxt/a11y': patches/@nuxt__a11y.patch
+  '@nuxt/hints': patches/@nuxt__hints.patch
