@@ -443,7 +443,7 @@ export const projectDesignPreviews: Record<string, ProjectDesignPreview> = {
 				label: "TODAY",
 				title: "Coffee & lunch",
 				detail: "Food · just now",
-				value: "−$18",
+				value: "-$18",
 			},
 			{
 				label: "THIS WEEK",
@@ -587,7 +587,7 @@ export const projectDesignPreviews: Record<string, ProjectDesignPreview> = {
 		visual: "fashion",
 		accent: "#b76b7a",
 		canvas: "#f6eef0",
-		searchPrompt: "Find a piece you’ll keep",
+		searchPrompt: "Find a piece you`ll keep",
 		metricLabel: "The everyday edit",
 		metricValue: "Made to mix",
 		cards: [
@@ -726,7 +726,7 @@ export const projectDesignPreviews: Record<string, ProjectDesignPreview> = {
 			{
 				label: "YOUR WEEK",
 				title: "Three short sessions",
-				detail: "You’re building a rhythm",
+				detail: "You`re building a rhythm",
 				value: "View",
 			},
 		],
@@ -788,7 +788,7 @@ export const projectDesignPreviews: Record<string, ProjectDesignPreview> = {
 		metricValue: "Just for you",
 		cards: [
 			{
-				label: "TODAY’S PROMPT",
+				label: "TODAY`S PROMPT",
 				title: "What felt lighter today?",
 				detail: "Take a minute, if you like",
 				value: "Write",
@@ -801,7 +801,7 @@ export const projectDesignPreviews: Record<string, ProjectDesignPreview> = {
 			},
 			{
 				label: "GENTLE REMINDER",
-				title: "There’s no streak to keep",
+				title: "There`s no streak to keep",
 				detail: "Come back when it helps",
 				value: "Okay",
 			},

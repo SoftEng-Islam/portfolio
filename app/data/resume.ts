@@ -150,9 +150,9 @@ export const resumeData: ResumeData = {
 				fr: "Indépendant",
 			},
 			period: {
-				en: "2017 – Present",
-				ar: "2017 – الآن",
-				fr: "2017 – aujourd'hui",
+				en: "2017 - Present",
+				ar: "2017 - الآن",
+				fr: "2017 - aujourd'hui",
 			},
 			location: {
 				en: "Remote · Greater Cairo, Egypt",
