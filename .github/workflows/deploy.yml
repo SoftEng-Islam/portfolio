@@ -17,6 +17,8 @@ concurrency:
 jobs:
     build:
         runs-on: ubuntu-latest
+        env:
+            NUXT_PUBLIC_SITE_URL: https://softeng.portfolio.dev
         steps:
             - name: Checkout repository
               uses: actions/checkout@v5
@@ -37,7 +39,6 @@ jobs:
             - name: Generate static site
               env:
                   NUXT_APP_BASE_URL: /${{ github.event.repository.name }}/
-                  NUXT_PUBLIC_SITE_URL: https://softeng.portfolio.dev
               run: pnpm generate
 
             - name: Upload Pages artifact
