@@ -26,54 +26,59 @@ function getHttpsUrl(value: string | undefined): string | undefined {
 	}
 }
 
-const methods = computed(() => [
-	{
+const methods = computed(() =>
+	[
+		{
 		id: "instapay",
 		title: t("support.methods.instapay.title"),
 		description: t("support.methods.instapay.description"),
 		icon: "lucide:smartphone",
 		url: getHttpsUrl(config.public.support.instapayUrl),
-	},
-	{
+		},
+		{
 		id: "card",
 		title: t("support.methods.card.title"),
 		description: t("support.methods.card.description"),
 		icon: "lucide:credit-card",
 		url: getHttpsUrl(config.public.support.cardCheckoutUrl),
-	},
-	{
+		},
+		{
 		id: "buyMeACoffee",
 		title: t("support.methods.buyMeACoffee.title"),
 		description: t("support.methods.buyMeACoffee.description"),
 		icon: "lucide:coffee",
 		url: getHttpsUrl(config.public.support.buyMeACoffeeUrl),
-	},
-	{
+		},
+		{
 		id: "koFi",
 		title: t("support.methods.koFi.title"),
 		description: t("support.methods.koFi.description"),
 		icon: "lucide:heart",
 		url: getHttpsUrl(config.public.support.koFiUrl),
-	},
-	{
+		},
+		{
 		id: "githubSponsors",
 		title: t("support.methods.githubSponsors.title"),
 		description: t("support.methods.githubSponsors.description"),
 		icon: "lucide:github",
 		url: getHttpsUrl(config.public.support.githubSponsorsUrl),
-	},
-	{
+		},
+		{
 		id: "patreon",
 		title: t("support.methods.patreon.title"),
 		description: t("support.methods.patreon.description"),
 		icon: "lucide:users",
 		url: getHttpsUrl(config.public.support.patreonUrl),
-	},
-]);
+		},
+	]
+		.filter((method) => method.url)
+		.slice(0, 2),
+);
 </script>
 
 <template>
 	<section
+		v-if="methods.length"
 		class="home-support-section border-t border-border/60 px-6"
 		:class="
 			compact
@@ -132,16 +137,12 @@ const methods = computed(() => [
 							</CardDescription>
 						</CardHeader>
 						<CardContent>
-							<Badge v-if="!method.url" variant="outline">
-								{{ t("support.notActive") }}
-							</Badge>
-							<p v-else class="text-sm text-muted-foreground">
+							<p class="text-sm text-muted-foreground">
 								{{ t("support.secureRedirect") }}
 							</p>
 						</CardContent>
 						<CardFooter>
 							<a
-								v-if="method.url"
 								:href="method.url"
 								target="_blank"
 								rel="noopener noreferrer"
@@ -154,9 +155,6 @@ const methods = computed(() => [
 									aria-hidden="true"
 								/>
 							</a>
-							<p v-else class="text-sm text-muted-foreground">
-								{{ t("support.setupHint") }}
-							</p>
 						</CardFooter>
 					</Card>
 				</div>

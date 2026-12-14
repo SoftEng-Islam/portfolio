@@ -18,7 +18,7 @@ jobs:
     build:
         runs-on: ubuntu-latest
         env:
-            NUXT_PUBLIC_SITE_URL: https://softeng.portfolio.dev
+            NUXT_PUBLIC_SITE_URL: https://softeng-islam.github.io
         steps:
             - name: Checkout repository
               uses: actions/checkout@v5

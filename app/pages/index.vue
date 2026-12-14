@@ -6,11 +6,11 @@
 		<Services />
 		<Skills />
 		<WorkTogether />
-		<SupportOptions compact />
 		<AboutMe />
 		<Overview />
 		<RecentWork />
 		<Faq />
 		<SendEmail />
+		<SupportOptions compact />
 	</div>
 </template>

@@ -7,10 +7,20 @@ import {
 
 const { locale, localeProperties } = useI18n();
 const colorTheme = usePortfolioTheme();
+const route = useRoute();
+const runtimeConfig = useRuntimeConfig();
 const siteConfig = useSiteConfig();
-const shareImage = new URL(portfolioShareImage, siteConfig.url).href;
+const siteBaseUrl = new URL(runtimeConfig.app.baseURL, siteConfig.url);
+const sitePathUrl = (path: string) =>
+	new URL(path.replace(/^\/+/, ""), siteBaseUrl).href;
+const canonicalUrl = computed(() => {
+	const path = route.path.replace(/^\/+|\/+$/g, "");
+	return sitePathUrl(path ? `${path}/` : "");
+});
+const shareImage = sitePathUrl(portfolioShareImage);
 
 useSeoMeta({
+	ogUrl: canonicalUrl,
 	ogImage: shareImage,
 	ogImageAlt: "Islam Ahmed — Freelance Web Developer & UI/UX Designer",
 	ogImageWidth: "1200",
@@ -23,8 +33,8 @@ useSeoMeta({
 useSchemaOrg([
 	definePerson({
 		name: resumeData.profile.name,
-		url: siteConfig.url,
-		image: new URL(profileImages.about, siteConfig.url).href,
+		url: sitePathUrl(""),
+		image: sitePathUrl(profileImages.about),
 		jobTitle: resumeData.profile.headline.en,
 		description: resumeData.summary.en,
 		sameAs: resumeData.profile.links
@@ -34,6 +44,7 @@ useSchemaOrg([
 ]);
 
 useHead({
+	link: [{ rel: "canonical", href: canonicalUrl }],
 	htmlAttrs: {
 		lang: locale,
 		dir: () => localeProperties.value.dir ?? "ltr",
